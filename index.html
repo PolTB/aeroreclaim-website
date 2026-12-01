@@ -290,7 +290,7 @@
     <div class="h-head"><h2>Qué haces tú y qué hacemos nosotros</h2></div>
     <div class="h-steps">
       <div class="h-step">
-        <span class="h-step__n">Paso 1 · tú, 2 minutos</span>
+        <span class="h-step__n">Paso 1 · tú, un minuto</span>
         <h3>Nos das el vuelo</h3>
         <p>Número de vuelo y fecha. Te decimos si tienes caso y cuánto te corresponde. Si no lo tienes, te lo decimos y ahí se queda.</p>
       </div>
@@ -305,6 +305,12 @@
         <p>Cuando la aerolínea paga, te transferimos tu parte en 5 días hábiles con el justificante. Si no paga, te dejamos AESA o el juzgado preparados para hacerlo desde casa.</p>
       </div>
     </div>
+    <figure class="h-video">
+      <video class="h-video__media" muted loop playsinline preload="none" width="720" height="720" data-video-diferido data-poster="/assets/video/como-funciona-poster.jpg" aria-label="Vídeo de 18 segundos, sin sonido: compruebas tu vuelo gratis en un minuto, nosotros reclamamos a la aerolínea y te pueden tocar hasta 250, 400 o 600 euros por pasajero según la distancia, salvo circunstancias extraordinarias. Solo cobramos si cobras: 25 % más IVA.">
+        <source data-src="/assets/video/como-funciona.mp4" type="video/mp4">
+        <source data-src="/assets/video/como-funciona.webm" type="video/webm">
+      </video>
+    </figure>
   </div>
 </section>
 
@@ -536,6 +542,32 @@
   }
 })();
 </script>
+<script>
+(function(){
+  // Vídeo de «Cómo funciona»: no se descarga nada hasta que el visitante se acerca a la sección,
+  // y solo se reproduce (sin sonido, en bucle) mientras se ve. Con «reducir movimiento», no arranca solo.
+  var v=document.querySelector('[data-video-diferido]');
+  if(!v) return;
+  var quieto=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function cargar(){
+    if(v.getAttribute('data-cargado')) return;
+    v.setAttribute('data-cargado','1');
+    v.poster=v.getAttribute('data-poster');
+    var s=v.querySelectorAll('source');
+    for(var i=0;i<s.length;i++) s[i].src=s[i].getAttribute('data-src');
+    v.load();
+    if(quieto) v.controls=true;
+  }
+  function jugar(){ var p=v.play(); if(p && p.catch) p.catch(function(){ v.controls=true; }); }
+  if(!('IntersectionObserver' in window)){ cargar(); v.controls=true; return; }
+  new IntersectionObserver(function(es){ if(es[0].isIntersecting) cargar(); },{rootMargin:'300px 0px'}).observe(v);
+  if(quieto) return;
+  new IntersectionObserver(function(es){
+    if(es[0].isIntersecting){ cargar(); jugar(); } else if(!v.paused){ v.pause(); }
+  },{threshold:0.3}).observe(v);
+})();
+</script>
+
 <script src="./flight-data.js"></script>
 <script src="./validator.js"></script>
 <script src="./app.js" defer></script>
