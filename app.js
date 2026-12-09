@@ -284,7 +284,7 @@
       html = renderError(result);
     } else {
       // Resultado y formulario en la misma pantalla (auditoría web 24/10/2026, cambio 5)
-      html = renderEligible(result, flightNumber, dateStr) + leadFormHtml(result, flightNumber, dateStr);
+      html = renderEligible(result, flightNumber, dateStr) + whatsappButtonHtml(flightNumber, dateStr) + leadFormHtml(result, flightNumber, dateStr);
     }
 
     content.innerHTML = html;
@@ -358,14 +358,15 @@
     else if (dateInfo.daysAgo < 365) { var m = Math.floor(dateInfo.daysAgo / 30); timeDesc = 'hace ' + m + (m === 1 ? ' mes' : ' meses'); }
     else { var y = Math.floor(dateInfo.daysAgo / 365); timeDesc = 'hace ' + y + (y === 1 ? ' año' : ' años'); }
 
+    // Resultado más corto: vuelo, fecha y ley en una sola línea (mejora M30, 09/12/2026)
     var airlineNote = airline.isEU === true
-      ? 'Aerolínea europea: el Reglamento CE 261/2004 se aplica.'
-      : 'El Reglamento se aplica si el vuelo salió de un aeropuerto de la UE.';
+      ? 'ley europea CE 261/2004'
+      : 'ley europea si salió de la UE';
 
     var urgencyHtml = '';
     // Vuelo de hoy o de ayer: puede que aún no haya aterrizado (mejora M29, 26/11/2026). Sin decir el límite de horas.
     if (dateInfo.daysAgo <= 1) {
-      urgencyHtml = '<p class="v-result__urgency">Si tu vuelo aún no ha aterrizado o acaba de llegar, déjanos tus datos igualmente: miramos la hora real de llegada y te decimos si tienes derecho.</p>';
+      urgencyHtml = '<p class="v-result__urgency">¿Aún no ha aterrizado o acaba de llegar? Déjanos tus datos igualmente: miramos la hora real de llegada.</p>';
     }
     if (result.reasons.indexOf('close_to_expiry') >= 0) {
       urgencyHtml = '<p class="v-result__urgency">Tu vuelo está cerca del plazo de 5 años. Conviene reclamarlo cuanto antes.</p>';
@@ -379,16 +380,19 @@
         '<span class="v-result__comp-amount">' + compDisplay + '</span>' +
       '</div>' +
 
-      '<dl class="v-result__details">' +
-        '<div class="v-result__detail"><dt>Vuelo</dt><dd><strong>' + result.flightParsed.full + '</strong> · ' + airline.name + '</dd></div>' +
-        '<div class="v-result__detail"><dt>Fecha</dt><dd>' + AERORECLAIM.formatDate(dateStr) + ' <span class="v-result__detail-sub">(' + timeDesc + ')</span></dd></div>' +
-        '<div class="v-result__detail"><dt>Ley</dt><dd>' + airlineNote + '</dd></div>' +
-      '</dl>' +
+      '<p class="v-result__line"><strong>' + result.flightParsed.full + '</strong> · ' + airline.name + ' · ' + AERORECLAIM.formatDate(dateStr) + ' <span class="v-result__detail-sub">(' + timeDesc + ')</span> · ' + airlineNote + '</p>' +
 
       urgencyHtml +
-
-      '<p class="v-result__legal">Es una estimación. El importe final depende de la distancia exacta, de cuánto llegaste tarde y de la causa. Lo revisa una persona antes de reclamar nada.</p>' +
     '</div>';
+  }
+
+  // Botón verde de WhatsApp con el vuelo y la fecha ya escritos (mejora M30, 09/12/2026).
+  // El clic lo cuenta como «whatsapp» el contador general de enlaces a wa.me (M31).
+  function whatsappButtonHtml(flightNumber, dateStr) {
+    var texto = 'Hola, quiero reclamar el vuelo ' + flightNumber + ' del ' + AERORECLAIM.formatDate(dateStr) + '.';
+    return '<a class="btn btn--lg btn--full v-wa-btn" href="https://wa.me/34711511991?text=' + encodeURIComponent(texto) + '" target="_blank" rel="noopener">' +
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>' +
+      'Prefiero escribir por WhatsApp</a>';
   }
 
   // ===== VUELO DESDE FUERA DE LA UE =====
@@ -484,7 +488,7 @@
     var comp = result.compensation;
     return '<div class="v-lead v-lead--inline">' +
         '<div class="v-lead__header">' +
-          '<p class="v-lead__subtitle">Déjanos tu nombre y tu email. Revisamos el vuelo ' + flightNumber + ' y te escribimos con los siguientes pasos.</p>' +
+          '<p class="v-lead__subtitle">O déjanos tus datos y te escribimos sobre el ' + flightNumber + '.</p>' +
         '</div>' +
         '<form class="v-lead__form" id="lead-form" novalidate>' +
           '<div class="form-group">' +
@@ -526,6 +530,7 @@
           '<input type="hidden" name="airline" value="' + (result.airline ? result.airline.name : '') + '">' +
         '</form>' +
         '<p class="v-result__reassurance">Enviarlo no te compromete a nada. Solo cobramos si te pagan: 25 % + IVA de lo que recuperemos.</p>' +
+        '<p class="v-result__legal v-result__legal--bajo">El importe es una estimación: el final depende de la distancia, de cuánto llegaste tarde y de la causa. Lo revisa una persona antes de reclamar nada.</p>' +
       '</div>';
   }
 
