@@ -693,6 +693,19 @@
         });
       } catch(err) { /* silent */ }
 
+      // Copia de seguridad del lead (15/12/2026): el mismo formulario va también al programa de info@
+      // (el del contador), independiente del de arriba. Si en 1 hora no llega el aviso normal del lead,
+      // ese programa avisa con los datos para que no se pierda nadie. No depende de las cookies.
+      try {
+        fetch(CONTADOR_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          keepalive: true,
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: 'copia=1&' + formBody
+        });
+      } catch(err) { /* silent */ }
+
       // Update referral_source via GET to v8 deployment (avoids duplicate rows)
       if (refParam) {
         try {
