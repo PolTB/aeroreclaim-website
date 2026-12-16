@@ -496,15 +496,27 @@
   }
 
   function delayGroupHtml(result) {
+    // Vuelo de hoy o de ayer: primero si ya ha aterrizado. A quien aún vuela no se le enseñan las horas
+    // (regla del 31/10/2026: la hora de llegada la da sin saber cuál hace falta). EL INSPECTOR, 16/12/2026.
     var reciente = result.dateInfo && result.dateInfo.daysAgo <= 1;
-    return '<div class="form-group" id="lead-delay-group" hidden>' +
-        '<span class="form-label" id="lead-delay-label">¿Cuánto llegó tarde a destino?</span>' +
-        '<div class="v-issue' + (reciente ? '' : ' v-issue--2') + '" role="group" aria-labelledby="lead-delay-label">' +
-          '<button type="button" class="v-issue__btn" data-delay="lt3" aria-pressed="false">Menos de 3 h</button>' +
-          '<button type="button" class="v-issue__btn" data-delay="ge3" aria-pressed="false">3 h o más</button>' +
-          (reciente ? '<button type="button" class="v-issue__btn" data-delay="air" aria-pressed="false">Aún no ha aterrizado</button>' : '') +
+    var landed = reciente
+      ? '<span class="form-label" id="lead-landed-label">¿Ya ha aterrizado?</span>' +
+        '<div class="v-issue v-issue--2" role="group" aria-labelledby="lead-landed-label">' +
+          '<button type="button" class="v-issue__btn" data-landed="si" aria-pressed="false">Sí</button>' +
+          '<button type="button" class="v-issue__btn" data-landed="air" aria-pressed="false">Aún no</button>' +
         '</div>' +
-        '<p class="v-result__urgency v-aviso" id="lead-delay-note" hidden></p>' +
+        '<p class="v-result__urgency v-aviso" id="lead-landed-note" hidden></p>'
+      : '';
+    return '<div class="form-group" id="lead-delay-group" hidden>' +
+        landed +
+        '<div id="lead-delay-hours"' + (reciente ? ' hidden' : '') + '>' +
+          '<span class="form-label" id="lead-delay-label">¿Cuánto llegó tarde a destino?</span>' +
+          '<div class="v-issue v-issue--2" role="group" aria-labelledby="lead-delay-label">' +
+            '<button type="button" class="v-issue__btn" data-delay="lt3" aria-pressed="false">Menos de 3 h</button>' +
+            '<button type="button" class="v-issue__btn" data-delay="ge3" aria-pressed="false">3 h o más</button>' +
+          '</div>' +
+          '<p class="v-result__urgency v-aviso" id="lead-delay-note" hidden></p>' +
+        '</div>' +
       '</div>';
   }
 
@@ -603,7 +615,15 @@
         });
       });
     }
-    if (delayGroup) bindAviso('.v-issue__btn[data-delay]', 'data-delay', 'lead-delay-note', { lt3: AVISO_MENOS_3H, air: AVISO_EN_VUELO }, 'm33_retraso');
+    if (delayGroup) bindAviso('.v-issue__btn[data-delay]', 'data-delay', 'lead-delay-note', { lt3: AVISO_MENOS_3H }, 'm33_retraso');
+    if (leadForm.querySelector('#lead-landed-note')) {
+      bindAviso('.v-issue__btn[data-landed]', 'data-landed', 'lead-landed-note', { air: AVISO_EN_VUELO }, 'm33_aterrizado');
+      leadForm.querySelectorAll('.v-issue__btn[data-landed]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          leadForm.querySelector('#lead-delay-hours').hidden = btn.getAttribute('data-landed') !== 'si';
+        });
+      });
+    }
     if (leadForm.querySelector('#lead-pu-group')) bindAviso('.v-issue__btn[data-pu]', 'data-pu', 'lead-pu-note', { ge14: AVISO_PU_14 }, 'm33_aviso_plus_ultra');
     document.getElementById('lead-consent').addEventListener('change', function() {
       if (!this.checked) return;
