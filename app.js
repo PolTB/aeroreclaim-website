@@ -364,9 +364,10 @@
       : 'ley europea si salió de la UE';
 
     var urgencyHtml = '';
-    // Vuelo de hoy o de ayer: puede que aún no haya aterrizado (mejora M29, 26/11/2026). Sin decir el límite de horas.
+    // Vuelo de hoy o de ayer: puede que aún no haya aterrizado (mejora M29, 26/11/2026; texto de M33, 16/12/2026).
+    // Sin decir el límite de horas a quien aún vuela: la hora de llegada la tiene que dar él sin saber cuál hace falta.
     if (dateInfo.daysAgo <= 1) {
-      urgencyHtml = '<p class="v-result__urgency">¿Aún no ha aterrizado o acaba de llegar? Déjanos tus datos igualmente: miramos la hora real de llegada.</p>';
+      urgencyHtml = '<p class="v-result__urgency">¿Aún no ha aterrizado? Espera a llegar y escríbenos por WhatsApp al 711 511 991 con la hora a la que se abrieron las puertas.</p>';
     }
     if (result.reasons.indexOf('close_to_expiry') >= 0) {
       urgencyHtml = '<p class="v-result__urgency">Tu vuelo está cerca del plazo de 5 años. Conviene reclamarlo cuanto antes.</p>';
@@ -484,13 +485,50 @@
   }
 
   // ===== LEAD CAPTURE FORM =====
+  // Mejora M33 (16/12/2026): avisar antes de enviar de lo que no da compensación, sin bloquear el formulario.
+  // Retraso: se pregunta cuánto llegó tarde. Plus Ultra: la primera pregunta es cuándo le avisaron (regla de los 14 días).
+  var AVISO_MENOS_3H = 'Con menos de 3 horas de retraso a la llegada la ley no da compensación. Si no sabes la hora exacta, envíalo igualmente y la miramos.';
+  var AVISO_EN_VUELO = 'Espera a aterrizar y escríbenos por WhatsApp al 711 511 991 con la hora a la que se abrieron las puertas. Si lo prefieres, envía ya el formulario.';
+  var AVISO_PU_14 = 'Si te avisaron con 14 días o más, la ley solo da el reembolso del billete o un cambio de vuelo, no la compensación. Si dudas de la fecha, envíalo igualmente y lo miramos.';
+
+  function esPlusUltra(result) {
+    return !!(result.airline && result.airline.code === 'PU');
+  }
+
+  function delayGroupHtml(result) {
+    var reciente = result.dateInfo && result.dateInfo.daysAgo <= 1;
+    return '<div class="form-group" id="lead-delay-group" hidden>' +
+        '<span class="form-label" id="lead-delay-label">¿Cuánto llegó tarde a destino?</span>' +
+        '<div class="v-issue' + (reciente ? '' : ' v-issue--2') + '" role="group" aria-labelledby="lead-delay-label">' +
+          '<button type="button" class="v-issue__btn" data-delay="lt3" aria-pressed="false">Menos de 3 h</button>' +
+          '<button type="button" class="v-issue__btn" data-delay="ge3" aria-pressed="false">3 h o más</button>' +
+          (reciente ? '<button type="button" class="v-issue__btn" data-delay="air" aria-pressed="false">Aún no ha aterrizado</button>' : '') +
+        '</div>' +
+        '<p class="v-result__urgency v-aviso" id="lead-delay-note" hidden></p>' +
+      '</div>';
+  }
+
+  function plusUltraGroupHtml() {
+    return '<div class="form-group" id="lead-pu-group">' +
+        '<span class="form-label" id="lead-pu-label">¿Cuándo te avisaron de la cancelación?</span>' +
+        '<div class="v-issue" role="group" aria-labelledby="lead-pu-label">' +
+          '<button type="button" class="v-issue__btn" data-pu="lt14" aria-pressed="false">Menos de 14 días antes</button>' +
+          '<button type="button" class="v-issue__btn" data-pu="ge14" aria-pressed="false">14 días o más antes</button>' +
+          '<button type="button" class="v-issue__btn" data-pu="nose" aria-pressed="false">No lo sé</button>' +
+        '</div>' +
+        '<p class="v-result__urgency v-aviso" id="lead-pu-note" hidden></p>' +
+      '</div>';
+  }
+
   function leadFormHtml(result, flightNumber, dateStr) {
     var comp = result.compensation;
+    var pu = esPlusUltra(result);
     return '<div class="v-lead v-lead--inline">' +
         '<div class="v-lead__header">' +
           '<p class="v-lead__subtitle">O déjanos tus datos y te escribimos sobre el ' + flightNumber + '.</p>' +
         '</div>' +
         '<form class="v-lead__form" id="lead-form" novalidate>' +
+          (pu ? plusUltraGroupHtml() : '') +
           '<div class="form-group">' +
             '<label for="lead-name" class="form-label">Nombre y apellidos</label>' +
             '<input type="text" id="lead-name" class="form-input" placeholder="Tu nombre" required autocomplete="name">' +
@@ -506,16 +544,17 @@
             '<input type="tel" id="lead-phone" class="form-input" placeholder="600 000 000" autocomplete="tel" inputmode="tel">' +
             '<span class="form-error" aria-live="polite"></span>' +
           '</div>' +
-          '<div class="form-group">' +
+          '<div class="form-group"' + (pu ? ' hidden' : '') + '>' +
             '<span class="form-label" id="lead-issue-label">¿Qué pasó con el vuelo?</span>' +
             '<div class="v-issue" role="group" aria-labelledby="lead-issue-label">' +
               '<button type="button" class="v-issue__btn" data-issue="delay" aria-pressed="false">Retraso</button>' +
               '<button type="button" class="v-issue__btn" data-issue="cancel" aria-pressed="false">Cancelación</button>' +
               '<button type="button" class="v-issue__btn" data-issue="overbook" aria-pressed="false">Overbooking</button>' +
             '</div>' +
-            '<input type="hidden" id="lead-issue" value="">' +
+            '<input type="hidden" id="lead-issue" value="' + (pu ? 'cancel' : '') + '">' +
             '<span class="form-error" aria-live="polite"></span>' +
           '</div>' +
+          (pu ? '' : delayGroupHtml(result)) +
           '<div class="v-lead__consent">' +
             '<label class="v-lead__checkbox">' +
               '<input type="checkbox" id="lead-consent" required>' +
@@ -537,14 +576,35 @@
   function bindLeadForm(container, result, flightNumber, dateStr) {
     var comp = result.compensation;
     var leadForm = container.querySelector('#lead-form');
-    var issueBtns = leadForm.querySelectorAll('.v-issue__btn');
+    var issueBtns = leadForm.querySelectorAll('.v-issue__btn[data-issue]');
+    var delayGroup = leadForm.querySelector('#lead-delay-group');
     issueBtns.forEach(function(btn) {
       btn.addEventListener('click', function() {
         issueBtns.forEach(function(b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
         document.getElementById('lead-issue').value = btn.getAttribute('data-issue');
         btn.closest('.form-group').querySelector('.form-error').textContent = '';
+        // M33: con retraso, preguntamos cuánto llegó tarde
+        if (delayGroup) delayGroup.hidden = btn.getAttribute('data-issue') !== 'delay';
       });
     });
+
+    // M33: botones de respuesta con aviso debajo. El aviso no bloquea el envío.
+    function bindAviso(selector, attr, noteId, avisos, evento) {
+      var btns = leadForm.querySelectorAll(selector);
+      var note = leadForm.querySelector('#' + noteId);
+      btns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          btns.forEach(function(b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          var val = btn.getAttribute(attr);
+          var texto = avisos[val] || '';
+          note.textContent = texto;
+          note.hidden = !texto;
+          if (typeof gtag === 'function') gtag('event', evento, { respuesta: val, flight_number: flightNumber });
+        });
+      });
+    }
+    if (delayGroup) bindAviso('.v-issue__btn[data-delay]', 'data-delay', 'lead-delay-note', { lt3: AVISO_MENOS_3H, air: AVISO_EN_VUELO }, 'm33_retraso');
+    if (leadForm.querySelector('#lead-pu-group')) bindAviso('.v-issue__btn[data-pu]', 'data-pu', 'lead-pu-note', { ge14: AVISO_PU_14 }, 'm33_aviso_plus_ultra');
     document.getElementById('lead-consent').addEventListener('change', function() {
       if (!this.checked) return;
       this.closest('.v-lead__checkbox').style.color = '';

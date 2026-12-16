@@ -381,3 +381,13 @@
     font-size: var(--text-base);
   }
 }
+/* Mejora M33 (16/12/2026): preguntas con aviso antes de enviar */
+.v-issue--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.v-aviso {
+  margin-top: var(--space-2);
+}
+.v-aviso[hidden] {
+  display: none;
+}
