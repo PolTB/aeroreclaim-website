@@ -25,6 +25,9 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      # Ficheros de trabajo que no deben verse en aeroreclaim.com (siguen en el repo)
+      - name: Quitar ficheros internos
+        run: rm -rf CLAUDE.md README.md scripts tmp .github blog/PLANTILLA_ARTICULO.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
