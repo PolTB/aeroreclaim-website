@@ -6,7 +6,7 @@
 
 <!-- SEO Meta Tags -->
 <title>Equipaje perdido, dañado o retrasado: compensación y plazos para reclamar | AeroReclaim</title>
-<meta name="description" content="La aerolínea perdió o dañó tu maleta. El Convenio de Montreal te garantiza hasta 1.500€ de compensación. Guía completa de plazos, documentos y cómo reclamar.">
+<meta name="description" content="La aerolínea perdió o dañó tu maleta. El Convenio de Montreal te da derecho a hasta 1.500€ de compensación. Guía completa de plazos, documentos y cómo reclamar.">
 <meta name="keywords" content="equipaje perdido avion compensacion, maleta dañada aerolínea reclamar, equipaje retrasado derechos, PIR informe, Convenio Montreal, reclamar maleta perdida">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://aeroreclaim.com/blog/compensacion-equipaje-perdido-danado/">
@@ -14,7 +14,7 @@
 
 <!-- Open Graph -->
 <meta property="og:title" content="Equipaje perdido, dañado o retrasado: compensación y plazos para reclamar">
-<meta property="og:description" content="La aerolínea perdió o dañó tu maleta. El Convenio de Montreal te garantiza hasta 1.500€. Guía de plazos, documentos y reclamación.">
+<meta property="og:description" content="La aerolínea perdió o dañó tu maleta. El Convenio de Montreal te da derecho a hasta 1.500€. Guía de plazos, documentos y reclamación.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://aeroreclaim.com/blog/compensacion-equipaje-perdido-danado/">
 <meta property="og:site_name" content="AeroReclaim">
@@ -30,7 +30,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Equipaje perdido, dañado o retrasado: compensación y plazos para reclamar">
-<meta name="twitter:description" content="La aerolínea perdió o dañó tu maleta. El Convenio de Montreal te garantiza hasta 1.500€. Guía de plazos, documentos y reclamación.">
+<meta name="twitter:description" content="La aerolínea perdió o dañó tu maleta. El Convenio de Montreal te da derecho a hasta 1.500€. Guía de plazos, documentos y reclamación.">
 <meta name="twitter:image" content="https://aeroreclaim.com/assets/og-image.png">
 
 <!-- Favicon -->
@@ -49,6 +49,7 @@
 <link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../../components.css">
 <link rel="stylesheet" href="../blog.css">
+<link rel="stylesheet" href="/validator.css">
 
 <!-- Google Analytics 4 -->
 <script src="/consent.js"></script>
@@ -167,7 +168,7 @@
       </ul>
     </nav>
     <div class="header__actions">
-      <a href="../../#hero" class="btn btn--primary btn--sm header__cta">Comprobar mi vuelo</a>
+      <a href="#flight-form" class="btn btn--primary btn--sm header__cta">Comprobar mi vuelo</a>
       <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -179,7 +180,7 @@
       <li><a href="../../#compensaciones" class="mobile-menu__link">Compensaciones</a></li>
       <li><a href="../../#opiniones" class="mobile-menu__link">Por qué nosotros</a></li>
       <li><a href="../" class="mobile-menu__link">Blog</a></li>
-      <li><a href="../../#hero" class="btn btn--primary mobile-menu__cta">Comprobar mi vuelo</a></li>
+      <li><a href="#flight-form" class="btn btn--primary mobile-menu__cta">Comprobar mi vuelo</a></li>
     </ul>
   </div>
 </header>
@@ -236,7 +237,26 @@
     </ol>
   </nav>
 
-  <p>Llegas al aeropuerto de destino, esperas en la cinta de equipajes y tu maleta no aparece. O aparece, pero con una rueda rota, la cremallera reventada o el candado forzado. En España, miles de pasajeros sufren incidencias con su equipaje cada año, y la mayoría no sabe que la ley les garantiza una compensación de hasta <strong>1.500€</strong>. Esta guía explica exactamente qué normativa aplica, cuánto puedes reclamar y, sobre todo, qué plazos no puedes perder.</p>
+  <p>Llegas al aeropuerto de destino, esperas en la cinta de equipajes y tu maleta no aparece. O aparece, pero con una rueda rota, la cremallera reventada o el candado forzado. En España, miles de pasajeros sufren incidencias con su equipaje cada año, y la mayoría no sabe que la ley les da derecho a una compensación de hasta <strong>1.500€</strong>. Esta guía explica exactamente qué normativa aplica, cuánto puedes reclamar y, sobre todo, qué plazos no puedes perder.</p>
+
+  <!-- COMPROBADOR -->
+  <form class="article-check" id="flight-form" novalidate>
+    <p class="article-check__title">¿Tu vuelo también llegó tarde? Comprueba si te corresponde compensación</p>
+    <div class="article-check__row">
+      <div class="form-group">
+        <label for="flight-number" class="form-label">Número de vuelo</label>
+        <input type="text" id="flight-number" class="form-input" placeholder="IB3456" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <span class="form-error" id="flight-error" aria-live="polite"></span>
+      </div>
+      <div class="form-group">
+        <label for="flight-date" class="form-label">Fecha del vuelo</label>
+        <input type="date" id="flight-date" class="form-input form-input--date" required>
+        <span class="form-error" id="date-error" aria-live="polite"></span>
+      </div>
+    </div>
+    <button type="submit" class="btn btn--primary btn--full">Ver si puedo reclamar</button>
+    <p class="article-check__fine">Vuelos de los últimos 5 años. Si se cobra, nuestra comisión es el 25 % + IVA; si no, no nos debes nada. ¿Dudas? <a href="https://wa.me/34711511991" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+  </form>
 
   <div class="info-box">
     <div class="info-box__title">
@@ -386,7 +406,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
       ¿También tuviste retraso o cancelación en el mismo vuelo?
     </div>
-    <p>Si además del equipaje tu vuelo llegó con más de 3 horas de retraso o fue cancelado, tienes derecho a reclamar también bajo el CE 261/2004 (hasta 600€ por pasajero). Son dos reclamaciones independientes. <strong><a href="../../#hero">Valida tu vuelo gratis →</a></strong></p>
+    <p>Si además del equipaje tu vuelo llegó con más de 3 horas de retraso o fue cancelado, tienes derecho a reclamar también bajo el CE 261/2004 (hasta 600€ por pasajero). Son dos reclamaciones independientes. <strong><a href="#flight-form">Valida tu vuelo gratis →</a></strong></p>
   </div>
 
   <h2 id="faq">Preguntas frecuentes sobre equipaje perdido o dañado</h2>
@@ -407,7 +427,7 @@
   <p>Muchas tarjetas incluyen seguro de equipaje, pero es <strong>complementario</strong> a la responsabilidad de la aerolínea. Reclama primero a la aerolínea bajo el Convenio de Montreal.</p>
 
   <p><em>Este artículo tiene carácter informativo y no constituye asesoramiento jurídico.</em></p>
-  <p>¿Tu vuelo también se retrasó o canceló? <strong><a href="../../#hero">Comprueba ahora si puedes reclamar hasta 600€ →</a></strong></p>
+  <p>¿Tu vuelo también se retrasó o canceló? <strong><a href="#flight-form">Comprueba ahora si puedes reclamar hasta 600€ →</a></strong></p>
 
 </article>
 
@@ -467,6 +487,18 @@
         </ul>
       </div>
       <div class="footer__links">
+        <h4 class="footer__heading">Reclamar por aerolínea</h4>
+        <ul role="list">
+          <li><a href="/blog/reclamar-vueling-vuelo-cancelado/" class="footer__link">Reclamaciones Vueling</a></li>
+          <li><a href="/blog/reclamar-iberia-vuelo-cancelado/" class="footer__link">Reclamaciones Iberia</a></li>
+          <li><a href="/blog/reclamar-ryanair-guia.html" class="footer__link">Reclamaciones Ryanair</a></li>
+          <li><a href="/blog/reclamar-air-europa-vuelo-cancelado/" class="footer__link">Reclamaciones Air Europa</a></li>
+          <li><a href="/blog/reclamar-easyjet-vuelo-cancelado/" class="footer__link">Reclamaciones easyJet</a></li>
+          <li><a href="/blog/reclamar-iberia-express-vuelo-cancelado/" class="footer__link">Iberia Express</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__links">
         <h4 class="footer__heading">Navegación</h4>
         <ul role="list">
           <li><a href="../../#como-funciona" class="footer__link">Cómo funciona</a></li>
@@ -483,6 +515,8 @@
   </div>
 </footer>
 
+<script src="/flight-data.js" defer></script>
+<script src="/validator.js" defer></script>
 <script src="../../app.js" defer></script>
 </body>
 </html>

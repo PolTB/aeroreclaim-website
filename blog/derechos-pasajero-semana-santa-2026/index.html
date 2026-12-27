@@ -49,6 +49,7 @@
 <link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../../components.css">
 <link rel="stylesheet" href="../blog.css">
+<link rel="stylesheet" href="/validator.css">
 
 <!-- Google Analytics 4 -->
 <script src="/consent.js"></script>
@@ -133,7 +134,7 @@
         "name": "¿Es gratuito usar AeroReclaim?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sí. La validación del vuelo es gratuita y sin registro. AeroReclaim solo cobra una comisión del 25% sobre la compensación cobrada. Si la reclamación no prospera, no hay ningún coste para el pasajero. Es el modelo 'no win, no fee' estándar del sector."
+          "text": "Sí. La validación del vuelo es gratuita y sin registro. AeroReclaim solo cobra una comisión del 25 % + IVA sobre la compensación cobrada. Si la reclamación no prospera, no hay ningún coste para el pasajero. Es el modelo 'no win, no fee' estándar del sector."
         }
       },
       {
@@ -179,7 +180,7 @@
     </nav>
 
     <div class="header__actions">
-      <a href="../../#hero" class="btn btn--primary btn--sm header__cta">Comprobar mi vuelo</a>
+      <a href="#flight-form" class="btn btn--primary btn--sm header__cta">Comprobar mi vuelo</a>
       <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -193,7 +194,7 @@
       <li><a href="../../#compensaciones" class="mobile-menu__link">Compensaciones</a></li>
       <li><a href="../../#opiniones" class="mobile-menu__link">Por qué nosotros</a></li>
       <li><a href="../" class="mobile-menu__link">Blog</a></li>
-      <li><a href="../../#hero" class="btn btn--primary mobile-menu__cta">Comprobar mi vuelo</a></li>
+      <li><a href="#flight-form" class="btn btn--primary mobile-menu__cta">Comprobar mi vuelo</a></li>
     </ul>
   </div>
 </header>
@@ -255,17 +256,26 @@
     </ol>
   </nav>
 
-  <p>Semana Santa 2026 (29 de marzo a 5 de abril) es el pico de tráfico aéreo más intenso del año en España. Los aeropuertos de Madrid, Barcelona, Málaga, Palma y Alicante operarán al límite de su capacidad durante diez días consecutivos. Más vuelos significa más probabilidad de cancelaciones, retrasos en cadena y overbooking. Lo que muchos pasajeros no saben es que el <strong>Reglamento CE 261/2004</strong> les garantiza una compensación de entre <strong>250€ y 600€ por persona</strong> cuando algo falla. Esta guía te explica exactamente cuándo aplica, cuánto puedes reclamar y cómo hacerlo sin coste inicial.</p>
+  <p>Semana Santa 2026 (29 de marzo a 5 de abril) es el pico de tráfico aéreo más intenso del año en España. Los aeropuertos de Madrid, Barcelona, Málaga, Palma y Alicante operarán al límite de su capacidad durante diez días consecutivos. Más vuelos significa más probabilidad de cancelaciones, retrasos en cadena y overbooking. Lo que muchos pasajeros no saben es que el <strong>Reglamento CE 261/2004</strong> les da derecho a una compensación de entre <strong>250€ y 600€ por persona</strong> cuando algo falla. Esta guía te explica exactamente cuándo aplica, cuánto puedes reclamar y cómo hacerlo sin coste inicial.</p>
 
-  <!-- CTA 1: primera aparición -->
-  <div class="info-box">
-    <div class="info-box__title">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-      ¿Tu vuelo ya se ha visto afectado?
+  <!-- COMPROBADOR -->
+  <form class="article-check" id="flight-form" novalidate>
+    <p class="article-check__title">Comprueba gratis si te corresponde compensación</p>
+    <div class="article-check__row">
+      <div class="form-group">
+        <label for="flight-number" class="form-label">Número de vuelo</label>
+        <input type="text" id="flight-number" class="form-input" placeholder="IB3456" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <span class="form-error" id="flight-error" aria-live="polite"></span>
+      </div>
+      <div class="form-group">
+        <label for="flight-date" class="form-label">Fecha del vuelo</label>
+        <input type="date" id="flight-date" class="form-input form-input--date" required>
+        <span class="form-error" id="date-error" aria-live="polite"></span>
+      </div>
     </div>
-    <p>Comprueba en 30 segundos si tienes derecho a compensación. <strong><a href="../../#hero">Validar mi vuelo gratis →</a></strong></p>
-    <p>Sin registro previo. Sin coste si no ganamos.</p>
-  </div>
+    <button type="submit" class="btn btn--primary btn--full">Ver si puedo reclamar</button>
+    <p class="article-check__fine">Vuelos de los últimos 5 años. Si se cobra, nuestra comisión es el 25 % + IVA; si no, no nos debes nada. ¿Dudas? <a href="https://wa.me/34711511991" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+  </form>
 
   <h2 id="retrasos">¿Qué derechos tienes si tu vuelo se retrasa en Semana Santa?</h2>
 
@@ -313,12 +323,12 @@
         <tr>
           <td>Entre 1.500 y 3.500 km</td>
           <td class="amount-highlight">400€</td>
-          <td>Madrid-Londres, Barcelona-Estambul</td>
+          <td>Madrid-Tenerife, Málaga-Londres, Barcelona-Atenas</td>
         </tr>
         <tr>
           <td>Más de 3.500 km</td>
           <td class="amount-highlight">600€</td>
-          <td>Madrid-Las Palmas, Madrid-Nueva York</td>
+          <td>Madrid-Nueva York, Madrid-Buenos Aires</td>
         </tr>
       </tbody>
     </table>
@@ -356,29 +366,29 @@
 
   <h2 id="como-reclamar">Cómo reclamar en 3 pasos con AeroReclaim</h2>
 
-  <p>AeroReclaim automatiza el proceso completo de reclamación aérea. No necesitas conocer la normativa en detalle ni pasar horas redactando cartas a la aerolínea. El proceso tiene tres pasos:</p>
+  <p>Nosotros llevamos la reclamación. No necesitas conocer la normativa en detalle ni pasar horas redactando cartas a la aerolínea. El proceso tiene tres pasos:</p>
 
   <div class="step-box">
     <div class="step-box__number">1</div>
     <div class="step-box__content">
-      <h4>Valida tu vuelo</h4>
-      <p>Introduce el número de vuelo y la fecha en el <a href="../../#hero">Pre-Validador</a>. El sistema consulta automáticamente los datos reales del vuelo y evalúa en segundos si cumple los requisitos del CE 261/2004.</p>
+      <h4>Comprueba tu vuelo</h4>
+      <p>Pon el número de vuelo y la fecha en el <a href="#flight-form">comprobador</a>. Te decimos al momento si puede haber compensación y después lo revisamos con los datos reales del vuelo.</p>
     </div>
   </div>
 
   <div class="step-box">
     <div class="step-box__number">2</div>
     <div class="step-box__content">
-      <h4>Autoriza la reclamación</h4>
-      <p>Si el caso es viable, firmas un mandato digital con un clic. AeroReclaim actúa en tu nombre: envía la reclamación formal a la aerolínea, gestiona toda la comunicación y, si es necesario, escala el caso ante la AESA (Agencia Estatal de Seguridad Aérea).</p>
+      <h4>Respondes ACEPTO</h4>
+      <p>Nos respondes ACEPTO por email y nos mandas la tarjeta de embarque. Reclamamos a la aerolínea en tu nombre y, si no paga, te preparamos la reclamación ante AESA o la demanda para que la presentes tú desde casa.</p>
     </div>
   </div>
 
   <div class="step-box">
     <div class="step-box__number">3</div>
     <div class="step-box__content">
-      <h4>Cobras tu compensación</h4>
-      <p>Cuando la aerolínea paga, recibes la transferencia directamente en tu cuenta. AeroReclaim retiene su comisión del 25% solo sobre la compensación efectivamente cobrada. Si no ganamos, no pagas nada.</p>
+      <h4>Cobras</h4>
+      <p>Nuestra comisión es el 25 % + IVA de lo que se cobra: de 250 € te quedan 174,37 €; de 400 €, 279 €, y de 600 €, 418,50 €. Si no se cobra, no nos debes nada.</p>
     </div>
   </div>
 
@@ -388,8 +398,8 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
       ¿Tu vuelo de Semana Santa 2026 ha sido cancelado o retrasado?
     </div>
-    <p>Comprueba en 30 segundos si tienes derecho a hasta 600€ de compensación. <strong><a href="../../#hero">Validar mi vuelo gratis →</a></strong></p>
-    <p>Sin registro previo · Sin coste si no ganamos · 100% automatizado</p>
+    <p>Comprueba en un minuto si tienes derecho a hasta 600€ de compensación. <strong><a href="#flight-form">Validar mi vuelo gratis →</a></strong></p>
+    <p>Sin registro previo · Sin coste si no ganamos</p>
   </div>
 
   <h2 id="faq">Preguntas frecuentes sobre derechos en vuelos de Semana Santa 2026</h2>
@@ -408,7 +418,7 @@
 
   <h3>¿Es gratuito usar AeroReclaim?</h3>
 
-  <p>Sí. La validación del vuelo es gratuita y sin registro. AeroReclaim solo cobra una comisión del <strong>25% sobre la compensación cobrada</strong>. Si la reclamación no prospera, no hay ningún coste para el pasajero. Es el modelo "no win, no fee" estándar del sector.</p>
+  <p>Sí. La validación del vuelo es gratuita y sin registro. AeroReclaim solo cobra una comisión del <strong>25 % + IVA sobre la compensación cobrada</strong>. Si la reclamación no prospera, no hay ningún coste para el pasajero. Es el modelo "no win, no fee" estándar del sector.</p>
 
   <h3>¿Qué aerolíneas cancelan más vuelos en Semana Santa?</h3>
 
@@ -421,7 +431,7 @@
   <!-- Article footer -->
   <p><em>Este artículo tiene carácter informativo y no constituye asesoramiento jurídico. La compensación concreta depende de las circunstancias de cada caso.</em></p>
 
-  <p>¿Tienes un vuelo afectado? <strong><a href="../../#hero">Comprueba ahora si puedes reclamar →</a></strong></p>
+  <p>¿Tienes un vuelo afectado? <strong><a href="#flight-form">Comprueba ahora si puedes reclamar →</a></strong></p>
 
 </article>
 
@@ -439,7 +449,7 @@
           <div class="related-card__excerpt">Todo sobre el Reglamento CE 261/2004: compensaciones, plazos y cómo reclamar en España.</div>
         </div>
       </a>
-      <a href="../vuelo-retrasado-como-reclamar.html" class="related-card">
+      <a href="/blog/retraso-vuelo-que-hacer/" class="related-card">
         <div class="related-card__icon">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
         </div>
@@ -485,6 +495,29 @@
       </div>
 
       <div class="footer__links">
+
+        <h4 class="footer__heading">Reclamar por aerolínea</h4>
+
+        <ul role="list">
+
+          <li><a href="/blog/reclamar-vueling-vuelo-cancelado/" class="footer__link">Reclamaciones Vueling</a></li>
+
+          <li><a href="/blog/reclamar-iberia-vuelo-cancelado/" class="footer__link">Reclamaciones Iberia</a></li>
+
+          <li><a href="/blog/reclamar-ryanair-guia.html" class="footer__link">Reclamaciones Ryanair</a></li>
+
+          <li><a href="/blog/reclamar-air-europa-vuelo-cancelado/" class="footer__link">Reclamaciones Air Europa</a></li>
+
+          <li><a href="/blog/reclamar-easyjet-vuelo-cancelado/" class="footer__link">Reclamaciones easyJet</a></li>
+
+          <li><a href="/blog/reclamar-iberia-express-vuelo-cancelado/" class="footer__link">Iberia Express</a></li>
+
+        </ul>
+
+      </div>
+
+
+      <div class="footer__links">
         <h4 class="footer__heading">Navegación</h4>
         <ul role="list">
           <li><a href="../../#como-funciona" class="footer__link">Cómo funciona</a></li>
@@ -502,6 +535,8 @@
   </div>
 </footer>
 
+<script src="/flight-data.js" defer></script>
+<script src="/validator.js" defer></script>
 <script src="../../app.js" defer></script>
 </body>
 </html>

@@ -47,6 +47,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../components.css">
 <link rel="stylesheet" href="blog.css">
+<link rel="stylesheet" href="/validator.css">
 
 <!-- Google Analytics 4 -->
 <script src="/consent.js"></script>
@@ -158,7 +159,7 @@
     </nav>
 
     <div class="header__actions">
-      <a href="../#hero" class="btn btn--primary btn--sm header__cta">Comprobar mi vuelo</a>
+      <a href="#flight-form" class="btn btn--primary btn--sm header__cta">Comprobar mi vuelo</a>
       <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -172,7 +173,7 @@
       <li><a href="../#compensaciones" class="mobile-menu__link">Compensaciones</a></li>
       <li><a href="../#opiniones" class="mobile-menu__link">Por qué nosotros</a></li>
       <li><a href="./" class="mobile-menu__link">Blog</a></li>
-      <li><a href="../#hero" class="btn btn--primary mobile-menu__cta">Comprobar mi vuelo</a></li>
+      <li><a href="#flight-form" class="btn btn--primary mobile-menu__cta">Comprobar mi vuelo</a></li>
     </ul>
   </div>
 </header>
@@ -235,9 +236,26 @@
     </ol>
   </nav>
 
-  <h1>Compensación por vuelo perdido en conexión: Tus derechos como pasajero</h1>
-
   <p>Has llegado puntual al aeropuerto de escala, pero tu primer vuelo llegó tarde. Corres por las terminales, llegas a la puerta... y el avión ya ha cerrado. La conexión perdida es uno de los problemas más estresantes que puede vivir un viajero. Y también uno de los que más confusión genera sobre los derechos del pasajero.</p>
+
+  <!-- COMPROBADOR -->
+  <form class="article-check" id="flight-form" novalidate>
+    <p class="article-check__title">Comprueba gratis si te corresponde compensación</p>
+    <div class="article-check__row">
+      <div class="form-group">
+        <label for="flight-number" class="form-label">Número de vuelo</label>
+        <input type="text" id="flight-number" class="form-input" placeholder="IB3456" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <span class="form-error" id="flight-error" aria-live="polite"></span>
+      </div>
+      <div class="form-group">
+        <label for="flight-date" class="form-label">Fecha del vuelo</label>
+        <input type="date" id="flight-date" class="form-input form-input--date" required>
+        <span class="form-error" id="date-error" aria-live="polite"></span>
+      </div>
+    </div>
+    <button type="submit" class="btn btn--primary btn--full">Ver si puedo reclamar</button>
+    <p class="article-check__fine">Vuelos de los últimos 5 años. Si se cobra, nuestra comisión es el 25 % + IVA; si no, no nos debes nada. ¿Dudas? <a href="https://wa.me/34711511991" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+  </form>
 
   <p>¿Tienes derecho a compensación? La respuesta depende fundamentalmente de <strong>cómo compraste tus billetes</strong>. Esta guía te lo explica todo.</p>
 
@@ -396,7 +414,7 @@
   <div style="background-color:#f0f7ff; border-left:4px solid #1a6dff; padding:20px; margin-top:30px;">
     <h2 id="perdiste-una-conexión-de-vuelo-y-llegaste-tarde-a">¿Perdiste una conexión de vuelo y llegaste tarde a tu destino?</h2>
     <p>Si tus vuelos estaban en un mismo billete, probablemente tienes derecho a compensación de hasta 600€. En <strong>AeroReclaim</strong> analizamos tu caso gratuitamente y reclamamos por ti: <strong>sin compensación, sin coste</strong>.</p>
-    <p><strong><a href="https://aeroreclaim.com" target="_blank">→ Comprueba gratis si tienes derecho a compensación en AeroReclaim.com</a></strong></p>
+    <p><strong><a href="#flight-form">→ Comprueba gratis si tienes derecho a compensación en AeroReclaim.com</a></strong></p>
     <p>También te puede interesar: <a href="https://aeroreclaim.com/blog/">cuánto tiempo tengo para reclamar un vuelo en España</a> y <a href="https://aeroreclaim.com/blog/">cómo reclamar a Ryanair paso a paso</a>.</p>
   </div>
 </article>
@@ -424,6 +442,29 @@
       </div>
 
       <div class="footer__links">
+
+        <h4 class="footer__heading">Reclamar por aerolínea</h4>
+
+        <ul role="list">
+
+          <li><a href="/blog/reclamar-vueling-vuelo-cancelado/" class="footer__link">Reclamaciones Vueling</a></li>
+
+          <li><a href="/blog/reclamar-iberia-vuelo-cancelado/" class="footer__link">Reclamaciones Iberia</a></li>
+
+          <li><a href="/blog/reclamar-ryanair-guia.html" class="footer__link">Reclamaciones Ryanair</a></li>
+
+          <li><a href="/blog/reclamar-air-europa-vuelo-cancelado/" class="footer__link">Reclamaciones Air Europa</a></li>
+
+          <li><a href="/blog/reclamar-easyjet-vuelo-cancelado/" class="footer__link">Reclamaciones easyJet</a></li>
+
+          <li><a href="/blog/reclamar-iberia-express-vuelo-cancelado/" class="footer__link">Iberia Express</a></li>
+
+        </ul>
+
+      </div>
+
+
+      <div class="footer__links">
         <h4 class="footer__heading">Navegación</h4>
         <ul role="list">
           <li><a href="../#como-funciona" class="footer__link">Cómo funciona</a></li>
@@ -441,6 +482,8 @@
   </div>
 </footer>
 
+<script src="/flight-data.js" defer></script>
+<script src="/validator.js" defer></script>
 <script src="../app.js" defer></script>
 </body>
 </html>

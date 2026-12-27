@@ -49,6 +49,7 @@
 <link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../../components.css">
 <link rel="stylesheet" href="../blog.css">
+<link rel="stylesheet" href="/validator.css">
 
 <!-- Google Analytics 4 -->
 <script src="/consent.js"></script>
@@ -109,7 +110,7 @@
         "name": "¿Cuánto tiempo tengo para reclamar a Air Europa en España?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "En España el plazo de prescripción es de 5 años desde la fecha del vuelo afectado, según doctrina del Tribunal Supremo. Puedes reclamar vuelos de Air Europa afectados desde 2021."
+          "text": "En España el plazo de prescripción es de 5 años desde la fecha del vuelo afectado, según doctrina del Tribunal Supremo. Puedes reclamar vuelos de Air Europa afectados desde 2022."
         }
       },
       {
@@ -171,7 +172,7 @@
     </nav>
 
     <div class="header__actions">
-      <a href="../../#hero" class="btn btn--primary btn--sm header__cta">Comprobar mi vuelo</a>
+      <a href="#flight-form" class="btn btn--primary btn--sm header__cta">Comprobar mi vuelo</a>
       <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -185,7 +186,7 @@
       <li><a href="../../#compensaciones" class="mobile-menu__link">Compensaciones</a></li>
       <li><a href="../../#opiniones" class="mobile-menu__link">Por qué nosotros</a></li>
       <li><a href="../" class="mobile-menu__link">Blog</a></li>
-      <li><a href="../../#hero" class="btn btn--primary mobile-menu__cta">Comprobar mi vuelo</a></li>
+      <li><a href="#flight-form" class="btn btn--primary mobile-menu__cta">Comprobar mi vuelo</a></li>
     </ul>
   </div>
 </header>
@@ -247,7 +248,26 @@
     </ol>
   </nav>
 
-  <p>Air Europa es la tercera aerolínea española por volumen de pasajeros y una de las que más reclamaciones acumula ante la AESA cada año. Su red de rutas, sobre todo los vuelos a Canarias, Cuba, México y el resto de Latinoamérica, implica distancias largas donde la compensación máxima asciende a <strong>600€ por pasajero</strong>. Si tu vuelo de Air Europa fue cancelado o llegó a su destino con más de 3 horas de retraso, el <strong>Reglamento CE 261/2004</strong> te garantiza esa compensación. Esta guía explica exactamente cómo reclamarla, qué canal usar en 2026 y qué hacer si Air Europa no responde.</p>
+  <p>Air Europa es la tercera aerolínea española por volumen de pasajeros y una de las que más reclamaciones acumula ante la AESA cada año. Su red de rutas, sobre todo los vuelos a Canarias, Cuba, México y el resto de Latinoamérica, incluye distancias largas: la compensación es de 400 € en los vuelos entre la Península y Canarias y de hasta <strong>600 € por pasajero</strong> en los de América. Si tu vuelo de Air Europa fue cancelado o llegó a su destino con más de 3 horas de retraso, el <strong>Reglamento CE 261/2004</strong> te da derecho a esa compensación, salvo que la causa fuera extraordinaria. Esta guía explica exactamente cómo reclamarla, qué canal usar en 2026 y qué hacer si Air Europa no responde.</p>
+
+  <!-- COMPROBADOR -->
+  <form class="article-check" id="flight-form" novalidate>
+    <p class="article-check__title">Comprueba gratis si te corresponde compensación</p>
+    <div class="article-check__row">
+      <div class="form-group">
+        <label for="flight-number" class="form-label">Número de vuelo</label>
+        <input type="text" id="flight-number" class="form-input" placeholder="UX1234" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <span class="form-error" id="flight-error" aria-live="polite"></span>
+      </div>
+      <div class="form-group">
+        <label for="flight-date" class="form-label">Fecha del vuelo</label>
+        <input type="date" id="flight-date" class="form-input form-input--date" required>
+        <span class="form-error" id="date-error" aria-live="polite"></span>
+      </div>
+    </div>
+    <button type="submit" class="btn btn--primary btn--full">Ver si puedo reclamar</button>
+    <p class="article-check__fine">Vuelos de los últimos 5 años. Si se cobra, nuestra comisión es el 25 % + IVA; si no, no nos debes nada. ¿Dudas? <a href="https://wa.me/34711511991" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+  </form>
 
   <h2 id="derechos">Tus derechos si Air Europa cancela o retrasa tu vuelo</h2>
 
@@ -280,12 +300,12 @@
         <tr>
           <td>Menos de 1.500 km</td>
           <td class="amount-highlight">250 €</td>
-          <td>Madrid-Gran Canaria, Madrid-Tenerife (tramos cortos)</td>
+          <td>Madrid-Palma, Madrid-Barcelona, Madrid-Ámsterdam, Madrid-Roma</td>
         </tr>
         <tr>
           <td>Entre 1.500 y 3.500 km</td>
           <td class="amount-highlight">400 €</td>
-          <td>Madrid-Ámsterdam, Madrid-Roma</td>
+          <td>Madrid-Gran Canaria, Madrid-Tenerife</td>
         </tr>
         <tr>
           <td>Más de 3.500 km</td>
@@ -304,7 +324,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
       ¿Cuánto te debe Air Europa?
     </div>
-    <p>Calcula tu compensación gratis en 30 segundos. <strong><a href="../../#validador">Validar mi vuelo gratis →</a></strong></p>
+    <p>Calcula tu compensación gratis en un minuto. <strong><a href="#flight-form">Validar mi vuelo gratis →</a></strong></p>
     <p>Sin registro previo. Sin coste si no ganamos.</p>
   </div>
 
@@ -341,7 +361,7 @@
 
   <p>Una vez enviado el formulario, el sistema genera automáticamente una <strong>referencia de caso con formato RCC-XXXXXXX</strong>. Guarda esta referencia: es la que debes usar en toda comunicación posterior con Air Europa y con la AESA si el caso escala.</p>
 
-  <p>Para guías sobre cómo reclamar a otras aerolíneas, consulta: <a href="../reclamar-ryanair-vuelo-cancelado/">Cómo reclamar a Ryanair por vuelo cancelado o retrasado</a>.</p>
+  <p>Para guías sobre cómo reclamar a otras aerolíneas, consulta: <a href="/blog/reclamar-ryanair-guia.html">Cómo reclamar a Ryanair por vuelo cancelado o retrasado</a>.</p>
 
   <h2 id="plazo">Plazo de respuesta: 30 días</h2>
 
@@ -355,7 +375,7 @@
 
   <p>Para presentar la reclamación ante la AESA necesitas acreditar que previamente reclamaste a Air Europa y que no obtuviste respuesta satisfactoria en el plazo de 30 días. Ahí es donde la referencia RCC y el correo de confirmación del formulario cobran valor: son la prueba del intento previo.</p>
 
-  <p>El plazo medio de resolución de la AESA es de 3 a 6 meses. Para vuelos desde el 2 de junio de 2023, si AESA te da la razón, su decisión obliga a Air Europa, que solo puede librarse de pagar si la impugna en el juzgado. En la práctica, muchas aerolíneas pagan antes de llegar a esa fase cuando la resolución de la AESA es favorable al pasajero.</p>
+  <p>AESA tiene 90 días para resolver y puede ampliarlos otros 90. Para vuelos desde el 2 de junio de 2023, si AESA te da la razón, su decisión obliga a Air Europa, que solo puede librarse de pagar si la impugna en el juzgado.</p>
 
   <p>Si prefieres ir directamente a la vía judicial: para reclamaciones de hasta 2.000€, el juicio verbal en España no requiere abogado ni procurador. Para importes superiores, es recomendable contar con representación legal.</p>
 
@@ -365,37 +385,37 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
       ¿Air Europa ignoró tu reclamación?
     </div>
-    <p>AeroReclaim gestiona el proceso completo, incluida la escalada a AESA. <strong><a href="../../#validador">Validar mi vuelo gratis →</a></strong></p>
-    <p>Sin registro previo · Sin coste si no ganamos · 100% automatizado</p>
+    <p>Reclamamos por ti y, si no paga, te preparamos AESA para que la presentes desde casa. <strong><a href="#flight-form">Validar mi vuelo gratis →</a></strong></p>
+    <p>Sin registro previo · Sin coste si no ganamos</p>
   </div>
 
   <p>Para situaciones de retraso donde todavía estás en el aeropuerto, consulta: <a href="../retraso-vuelo-que-hacer/">Retraso de vuelo: qué hacer en el aeropuerto paso a paso</a>.</p>
 
   <h2 id="aeroreclaim">Cómo AeroReclaim gestiona tu reclamación a Air Europa</h2>
 
-  <p>El proceso de reclamación a Air Europa tiene más pasos que en otras aerolíneas: formulario específico, referencia de caso, plazos de seguimiento, posible escalada a AESA. AeroReclaim automatiza cada uno de esos pasos.</p>
+  <p>El proceso de reclamación a Air Europa tiene más pasos que en otras aerolíneas: formulario específico, referencia de caso, plazos de seguimiento, posible escalada a AESA. Nosotros nos ocupamos del formulario y del seguimiento.</p>
 
   <div class="step-box">
     <div class="step-box__number">1</div>
     <div class="step-box__content">
-      <h4>Valida tu vuelo en 30 segundos</h4>
-      <p>Introduce el número de vuelo y la fecha en el <a href="../../#validador">Pre-Validador</a>. El sistema consulta los datos reales del vuelo, verifica el retraso o la cancelación y determina si hay derecho a compensación y por qué importe exacto.</p>
+      <h4>Comprueba tu vuelo</h4>
+      <p>Pon el número de vuelo y la fecha en el <a href="#flight-form">comprobador</a>. Te decimos al momento si puede haber compensación y después lo revisamos con los datos reales del vuelo.</p>
     </div>
   </div>
 
   <div class="step-box">
     <div class="step-box__number">2</div>
     <div class="step-box__content">
-      <h4>Firma el mandato digital con un clic</h4>
-      <p>AeroReclaim actúa en tu nombre: presenta la reclamación a través del formulario oficial de Air Europa, gestiona toda la comunicación, registra la referencia RCC y, si hace falta, escala el caso ante la AESA.</p>
+      <h4>Respondes ACEPTO</h4>
+      <p>Nos respondes ACEPTO por email y nos mandas la tarjeta de embarque. Reclamamos a la aerolínea en tu nombre y, si no paga, te preparamos la reclamación ante AESA o la demanda para que la presentes tú desde casa.</p>
     </div>
   </div>
 
   <div class="step-box">
     <div class="step-box__number">3</div>
     <div class="step-box__content">
-      <h4>Cobras la compensación directamente</h4>
-      <p>Cuando Air Europa paga, recibes la transferencia en tu cuenta bancaria. AeroReclaim descuenta el <strong>25% de comisión</strong> solo sobre la cantidad efectivamente cobrada. Si el caso no prospera, no hay ningún coste para ti.</p>
+      <h4>Cobras</h4>
+      <p>Nuestra comisión es el 25 % + IVA de lo que se cobra: de 250 € te quedan 174,37 €; de 400 €, 279 €, y de 600 €, 418,50 €. Si no se cobra, no nos debes nada.</p>
     </div>
   </div>
 
@@ -405,15 +425,15 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
       ¿Air Europa te canceló o retrasó el vuelo?
     </div>
-    <p>Valida gratis si tienes derecho a hasta 600€. <strong><a href="../../#validador">Comprobar mi vuelo →</a></strong></p>
-    <p>Sin registro previo · Sin coste si no ganamos · 100% automatizado</p>
+    <p>Valida gratis si tienes derecho a hasta 600€. <strong><a href="#flight-form">Comprobar mi vuelo →</a></strong></p>
+    <p>Sin registro previo · Sin coste si no ganamos</p>
   </div>
 
   <h2 id="faq">Preguntas frecuentes sobre reclamar a Air Europa</h2>
 
   <h3>¿Cuánto tiempo tengo para reclamar a Air Europa en España?</h3>
 
-  <p>En España el plazo de prescripción es de <strong>5 años</strong> desde la fecha del vuelo afectado, según doctrina del Tribunal Supremo. Puedes reclamar vuelos de Air Europa afectados desde 2021. Necesitas el número de vuelo, la fecha y cualquier documento que acredite que tenías reserva.</p>
+  <p>En España el plazo de prescripción es de <strong>5 años</strong> desde la fecha del vuelo afectado, según doctrina del Tribunal Supremo. Puedes reclamar vuelos de Air Europa afectados desde 2022. Necesitas el número de vuelo, la fecha y cualquier documento que acredite que tenías reserva.</p>
 
   <h3>¿Cómo presento la reclamación a Air Europa en 2026?</h3>
 
@@ -434,7 +454,7 @@
   <!-- Article footer -->
   <p><em>Este artículo tiene carácter informativo y no constituye asesoramiento jurídico. La compensación concreta depende de las circunstancias de cada caso.</em></p>
 
-  <p>¿Tienes un vuelo de Air Europa afectado? <strong><a href="../../#validador">Comprueba ahora si puedes reclamar →</a></strong></p>
+  <p>¿Tienes un vuelo de Air Europa afectado? <strong><a href="#flight-form">Comprueba ahora si puedes reclamar →</a></strong></p>
 
 </article>
 
@@ -443,7 +463,7 @@
   <div class="container">
     <h2 class="related-articles__title">Artículos relacionados</h2>
     <div class="related-grid">
-      <a href="../reclamar-ryanair-vuelo-cancelado/" class="related-card">
+      <a href="/blog/reclamar-ryanair-guia.html" class="related-card">
         <div class="related-card__icon">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.64A2 2 0 012 .98h3a2 2 0 012 1.72c.13 1 .35 1.97.68 2.91a2 2 0 01-.45 2.11L6.09 8.96a16 16 0 006.29 6.29l1.24-1.14a2 2 0 012.11-.45c.94.33 1.91.55 2.91.68A2 2 0 0122 16.92z"/></svg>
         </div>
@@ -498,6 +518,29 @@
       </div>
 
       <div class="footer__links">
+
+        <h4 class="footer__heading">Reclamar por aerolínea</h4>
+
+        <ul role="list">
+
+          <li><a href="/blog/reclamar-vueling-vuelo-cancelado/" class="footer__link">Reclamaciones Vueling</a></li>
+
+          <li><a href="/blog/reclamar-iberia-vuelo-cancelado/" class="footer__link">Reclamaciones Iberia</a></li>
+
+          <li><a href="/blog/reclamar-ryanair-guia.html" class="footer__link">Reclamaciones Ryanair</a></li>
+
+          <li><a href="/blog/reclamar-air-europa-vuelo-cancelado/" class="footer__link">Reclamaciones Air Europa</a></li>
+
+          <li><a href="/blog/reclamar-easyjet-vuelo-cancelado/" class="footer__link">Reclamaciones easyJet</a></li>
+
+          <li><a href="/blog/reclamar-iberia-express-vuelo-cancelado/" class="footer__link">Iberia Express</a></li>
+
+        </ul>
+
+      </div>
+
+
+      <div class="footer__links">
         <h4 class="footer__heading">Navegación</h4>
         <ul role="list">
           <li><a href="../../#como-funciona" class="footer__link">Cómo funciona</a></li>
@@ -515,6 +558,8 @@
   </div>
 </footer>
 
+<script src="/flight-data.js" defer></script>
+<script src="/validator.js" defer></script>
 <script src="../../app.js" defer></script>
 </body>
 </html>

@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reclamar vuelo Vueling: hasta 600€ de compensación | AeroReclaim</title>
-<meta name="description" content="¿Vuelo Vueling retrasado o cancelado? Reclama hasta 600€ de compensación sin pagar nada por adelantado. AeroReclaim gestiona todo. Si no ganamos, pagas 0€.">
+<title>Reclamar vuelo Vueling: hasta 400 € de compensación | AeroReclaim</title>
+<meta name="description" content="¿Vuelo Vueling retrasado o cancelado? Hasta 400 € por pasajero. AeroReclaim gestiona todo. Si no ganamos, pagas 0€.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://aeroreclaim.com/vueling/">
-<meta property="og:title" content="Reclamar a Vueling: hasta 600€ sin coste inicial | AeroReclaim">
-<meta property="og:description" content="Vueling es la aerolínea más reclamada de España. Reclama tu compensación por vuelo retrasado o cancelado. Solo cobramos si te pagan: 25 % + IVA.">
+<link rel="canonical" href="https://aeroreclaim.com/blog/reclamar-vueling-vuelo-cancelado/">
+<meta property="og:title" content="Reclamar a Vueling: hasta 400 € por pasajero | AeroReclaim">
+<meta property="og:description" content="Reclama tu compensación por un vuelo de Vueling retrasado o cancelado. Solo cobramos si te pagan: 25 % + IVA.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aeroreclaim.com/vueling/">
 <meta property="og:image" content="https://aeroreclaim.com/assets/og-image.png">
@@ -62,15 +62,15 @@
   <div class="hero__bg"></div>
   <div class="hero__content">
     <div style="display:inline-flex;align-items:center;gap:var(--space-2);background:var(--color-warning-highlight);border:1.5px solid #f59e0b;border-radius:var(--radius-full);padding:var(--space-1) var(--space-3);margin-bottom:var(--space-4);">
-      <span style="font-size:0.8rem;font-weight:600;color:#92400e;">Vueling, entre las aerolíneas más reclamadas en España</span>
+      <span style="font-size:0.8rem;font-weight:600;color:#92400e;">Vuelos de Vueling de los últimos 5 años</span>
     </div>
 
     <h1 class="hero__title">
       ¿Vuelo <span class="hero__highlight">Vueling</span> retrasado o cancelado?
-      <br>Te corresponden hasta <span class="hero__highlight">600€</span>
+      <br>Puedes reclamar hasta <span class="hero__highlight">400 €</span>
     </h1>
 
-    <p class="hero__subtitle">Vueling aparece año tras año <strong>entre las aerolíneas más reclamadas en España</strong>. AeroReclaim lo gestiona todo: tú solo nos respondes "ACEPTO" por email.</p>
+    <p class="hero__subtitle">La primera respuesta de Vueling suele ser que no. Reclamamos por ti: solo tienes que respondernos "ACEPTO" por email.</p>
 
     <!-- GARANTÍA PROMINENTE -->
     <div class="trust-badge" style="background:var(--color-success-highlight);border:1.5px solid var(--color-success);border-radius:var(--radius-lg);padding:var(--space-3) var(--space-4);font-size:var(--text-sm);margin-bottom:var(--space-4);">
@@ -82,7 +82,7 @@
     <div style="margin-bottom:var(--space-4);padding:var(--space-4);background:var(--color-surface);border:1.5px solid var(--color-border);border-radius:var(--radius-xl);">
       <p style="font-size:var(--text-sm);font-weight:600;color:var(--color-text);margin:0 0 var(--space-3);">Calcula tu compensación:</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2);margin-bottom:var(--space-2);">
-        <select id="calc-origen-vy" style="padding:var(--space-2) var(--space-3);border:1.5px solid var(--color-border);border-radius:var(--radius-md);font-family:var(--font-body);font-size:var(--text-sm);color:var(--color-text);background:var(--color-bg);">
+        <select id="calc-origen-vy" style="min-width:0;width:100%;padding:var(--space-2) var(--space-3);border:1.5px solid var(--color-border);border-radius:var(--radius-md);font-family:var(--font-body);font-size:var(--text-sm);color:var(--color-text);background:var(--color-bg);">
           <option value="">Origen</option>
           <option value="BCN">Barcelona (BCN)</option>
           <option value="MAD">Madrid (MAD)</option>
@@ -93,9 +93,9 @@
           <option value="LHR">Londres (LHR)</option>
           <option value="CDG">París (CDG)</option>
           <option value="FCO">Roma (FCO)</option>
-          <option value="JFK">Nueva York (JFK)</option>
+
         </select>
-        <select id="calc-destino-vy" style="padding:var(--space-2) var(--space-3);border:1.5px solid var(--color-border);border-radius:var(--radius-md);font-family:var(--font-body);font-size:var(--text-sm);color:var(--color-text);background:var(--color-bg);">
+        <select id="calc-destino-vy" style="min-width:0;width:100%;padding:var(--space-2) var(--space-3);border:1.5px solid var(--color-border);border-radius:var(--radius-md);font-family:var(--font-body);font-size:var(--text-sm);color:var(--color-text);background:var(--color-bg);">
           <option value="">Destino</option>
           <option value="BCN">Barcelona (BCN)</option>
           <option value="MAD">Madrid (MAD)</option>
@@ -106,7 +106,7 @@
           <option value="LHR">Londres (LHR)</option>
           <option value="CDG">París (CDG)</option>
           <option value="FCO">Roma (FCO)</option>
-          <option value="JFK">Nueva York (JFK)</option>
+
         </select>
       </div>
       <div id="calc-resultado-vy" style="display:none;margin-bottom:var(--space-3);padding:var(--space-3);background:var(--color-primary-highlight);border-radius:var(--radius-md);text-align:center;">
@@ -141,10 +141,10 @@
 <section class="proof-bar" aria-label="Rutas Vueling y compensaciones">
   <div class="container">
     <div class="proof-bar__grid">
-      <div class="proof-stat"><span class="proof-stat__number">250€</span><span class="proof-stat__label">BCN → MAD (617 km)</span></div>
-      <div class="proof-stat"><span class="proof-stat__number">250€</span><span class="proof-stat__label">BCN → LHR (1.142 km)</span></div>
-      <div class="proof-stat"><span class="proof-stat__number">400€</span><span class="proof-stat__label">MAD → CDG (1.270 km)</span></div>
-      <div class="proof-stat"><span class="proof-stat__number">600€</span><span class="proof-stat__label">BCN → JFK (6.168 km)</span></div>
+      <div class="proof-stat"><span class="proof-stat__number">250€</span><span class="proof-stat__label">BCN → MAD (483 km)</span></div>
+      <div class="proof-stat"><span class="proof-stat__number">250€</span><span class="proof-stat__label">BCN → LHR (1.148 km)</span></div>
+      <div class="proof-stat"><span class="proof-stat__number">400€</span><span class="proof-stat__label">BCN → TFN (2.195 km)</span></div>
+      <div class="proof-stat"><span class="proof-stat__number">400€</span><span class="proof-stat__label">BCN → ATH (1.904 km)</span></div>
     </div>
   </div>
 </section>
@@ -155,7 +155,7 @@
     <div class="section__header">
       <span class="section__overline">El problema con Vueling</span>
       <h2 class="section__title">Vueling rechaza, demora y ofrece bonos en vez de dinero</h2>
-      <p class="section__desc">Vueling aparece año tras año entre las aerolíneas con más reclamaciones en España. Quien reclama por su cuenta recibe a menudo silencio, un rechazo o un bono de viaje en lugar del dinero que le corresponde.</p>
+      <p class="section__desc">Quien reclama por su cuenta recibe a menudo silencio, un rechazo o un bono de viaje en lugar del dinero que le corresponde.</p>
     </div>
     <div class="why-grid">
       <div class="why-card animate-on-scroll">
@@ -171,7 +171,7 @@
       <div class="why-card animate-on-scroll">
         <div class="why-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="1.5"><path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
         <h3 class="why-card__title">AESA tiene poder</h3>
-        <p class="why-card__desc">La Agencia Estatal de Seguridad Aérea puede imponer sanciones a Vueling. Desde la reforma de 2023, sus resoluciones tienen mayor peso. Muchos casos se resuelven antes de llegar al juzgado.</p>
+        <p class="why-card__desc">La Agencia Estatal de Seguridad Aérea puede imponer sanciones a Vueling. Para vuelos desde el 2 de junio de 2023, su decisión obliga a Vueling. La reclamación la presentas tú, con lo que te preparamos.</p>
       </div>
     </div>
   </div>
@@ -225,7 +225,7 @@
       </details>
       <details class="faq-item animate-on-scroll">
         <summary class="faq-item__question">¿Cuánto tarda Vueling en pagar?<svg class="faq-item__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <div class="faq-item__answer"><p>Si Vueling paga cuando se lo reclamamos, entre 2 y 6 semanas. Si no paga y hay que ir a AESA (la presentas tú desde casa con lo que te preparamos) o al juzgado, de 3 a 12 meses. Te contamos cada paso.</p></div>
+        <div class="faq-item__answer"><p>No tenemos un plazo que darte: lo normal es que primero diga que no. Si no paga y hay que ir a AESA (la presentas tú desde casa con lo que te preparamos), tiene 90 días para resolver y puede ampliarlos otros 90. El juzgado puede tardar más. Te contamos cada paso.</p></div>
       </details>
       <details class="faq-item animate-on-scroll">
         <summary class="faq-item__question">¿Puedo reclamar si Vueling me ofreció un bono?<svg class="faq-item__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -237,7 +237,7 @@
       </details>
       <details class="faq-item animate-on-scroll">
         <summary class="faq-item__question">¿Hasta cuándo puedo reclamar a Vueling?<svg class="faq-item__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <div class="faq-item__answer"><p>En España, el plazo de prescripción es de <strong>5 años</strong> desde el vuelo. Un retraso de 2021 sigue siendo reclamable hoy. No esperes más.</p></div>
+        <div class="faq-item__answer"><p>En España, el plazo de prescripción es de <strong>5 años</strong> desde el vuelo. Un retraso de 2022 todavía se puede reclamar. No esperes más.</p></div>
       </details>
     </div>
   </div>

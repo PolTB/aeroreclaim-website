@@ -47,6 +47,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../components.css">
 <link rel="stylesheet" href="blog.css">
+<link rel="stylesheet" href="/validator.css">
 
 <!-- Google Analytics 4 -->
 <script src="/consent.js"></script>
@@ -123,7 +124,7 @@
     </nav>
 
     <div class="header__actions">
-      <a href="../#hero" class="btn btn--primary btn--sm header__cta">Comprobar mi vuelo</a>
+      <a href="#flight-form" class="btn btn--primary btn--sm header__cta">Comprobar mi vuelo</a>
       <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -137,7 +138,7 @@
       <li><a href="../#compensaciones" class="mobile-menu__link">Compensaciones</a></li>
       <li><a href="../#opiniones" class="mobile-menu__link">Por qué nosotros</a></li>
       <li><a href="./" class="mobile-menu__link">Blog</a></li>
-      <li><a href="../#hero" class="btn btn--primary mobile-menu__cta">Comprobar mi vuelo</a></li>
+      <li><a href="#flight-form" class="btn btn--primary mobile-menu__cta">Comprobar mi vuelo</a></li>
     </ul>
   </div>
 </header>
@@ -196,11 +197,30 @@
       <li><a href="#plazo-prescripcion">Plazo de prescripción en España</a></li>
       <li><a href="#como-reclamar">Cómo reclamar tu compensación</a></li>
       <li><a href="#papel-aesa">El papel de AESA</a></li>
-      <li><a href="#reforma-2025">La reforma de 2025: qué cambiará</a></li>
+      <li><a href="#reforma-2025">La reforma del reglamento: qué cambia</a></li>
     </ol>
   </nav>
 
   <p>Cada año, millones de pasajeros en España se ven afectados por retrasos, cancelaciones y casos de overbooking en sus vuelos. Sin embargo, <strong>la mayoría desconoce que tiene derecho a una compensación económica</strong> que puede llegar hasta los 600€ por persona.</p>
+
+  <!-- COMPROBADOR -->
+  <form class="article-check" id="flight-form" novalidate>
+    <p class="article-check__title">Comprueba gratis si te corresponde compensación</p>
+    <div class="article-check__row">
+      <div class="form-group">
+        <label for="flight-number" class="form-label">Número de vuelo</label>
+        <input type="text" id="flight-number" class="form-input" placeholder="IB3456" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <span class="form-error" id="flight-error" aria-live="polite"></span>
+      </div>
+      <div class="form-group">
+        <label for="flight-date" class="form-label">Fecha del vuelo</label>
+        <input type="date" id="flight-date" class="form-input form-input--date" required>
+        <span class="form-error" id="date-error" aria-live="polite"></span>
+      </div>
+    </div>
+    <button type="submit" class="btn btn--primary btn--full">Ver si puedo reclamar</button>
+    <p class="article-check__fine">Vuelos de los últimos 5 años. Si se cobra, nuestra comisión es el 25 % + IVA; si no, no nos debes nada. ¿Dudas? <a href="https://wa.me/34711511991" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+  </form>
 
   <p>El Reglamento CE 261/2004 de la Unión Europea es la norma que protege a los pasajeros aéreos y establece las obligaciones de las aerolíneas cuando sus vuelos no salen según lo previsto. En esta guía te explicamos todo lo que necesitas saber para hacer valer tus derechos en 2026.</p>
 
@@ -267,7 +287,7 @@
 
   <p>El overbooking ocurre cuando la aerolínea vende más billetes de los asientos disponibles. Si te deniegan el embarque de forma involuntaria, <strong>siempre tienes derecho a compensación</strong>, sin excepción. Es el caso más favorable para el pasajero, ya que las aerolíneas no pueden alegar circunstancias extraordinarias.</p>
 
-  <p>Si quieres profundizar en este tema, consulta nuestra <a href="overbooking-que-hacer.html">guía completa sobre overbooking</a>.</p>
+  <p>Si quieres profundizar en este tema, consulta nuestra <a href="/blog/overbooking-avion-derechos-compensacion/">guía completa sobre overbooking</a>.</p>
 
   <h2 id="compensaciones">Importes de compensación</h2>
 
@@ -291,7 +311,7 @@
         <tr>
           <td>1.500-3.500 km</td>
           <td class="amount-highlight">400€</td>
-          <td>Madrid-Londres, Barcelona-Roma</td>
+          <td>Madrid-Tenerife, Málaga-Londres, Barcelona-Atenas</td>
         </tr>
         <tr>
           <td>Más de 3.500 km</td>
@@ -302,7 +322,7 @@
     </table>
   </div>
 
-  <p>Estos importes se aplican <strong>por pasajero</strong>. Una familia de cuatro personas con un vuelo cancelado de Madrid a Londres podría reclamar hasta 1.600€ (400€ × 4). Los niños y bebés con asiento propio tienen los mismos derechos que los adultos.</p>
+  <p>Estos importes se aplican <strong>por pasajero</strong>. Una familia de cuatro personas con un vuelo cancelado de Madrid a Londres podría reclamar hasta 1.000 € (250 € × 4). Los niños y bebés con asiento propio tienen los mismos derechos que los adultos.</p>
 
   <div class="info-box">
     <div class="info-box__title">
@@ -381,7 +401,7 @@
 
   <p>Si prefieres no complicarte con el proceso, puedes <a href="../">comprobar tu vuelo en nuestra herramienta gratuita</a> y dejar que nos encarguemos de toda la gestión. Solo cobramos si ganamos tu caso.</p>
 
-  <p>Para una guía más detallada sobre reclamaciones por retraso, consulta nuestro artículo sobre <a href="vuelo-retrasado-como-reclamar.html">cómo reclamar un vuelo retrasado paso a paso</a>.</p>
+  <p>Para una guía más detallada sobre reclamaciones por retraso, consulta nuestro artículo sobre <a href="/blog/retraso-vuelo-que-hacer/">cómo reclamar un vuelo retrasado paso a paso</a>.</p>
 
   <h2 id="papel-aesa">El papel de AESA</h2>
 
@@ -393,62 +413,11 @@
     <li>Sancionar a las aerolíneas que incumplen la normativa.</li>
   </ul>
 
-  <p>Para acudir a AESA, <strong>primero debes haber reclamado directamente a la aerolínea</strong> y esperar al menos 1 mes sin recibir respuesta satisfactoria. AESA no puede obligar a la aerolínea a pagarte directamente, pero su resolución tiene un peso significativo en caso de acudir a los tribunales.</p>
+  <p>Para acudir a AESA, <strong>primero debes haber reclamado directamente a la aerolínea</strong>. Con un rechazo puedes ir en el momento; si no contesta, al mes. Para vuelos desde el 2 de junio de 2023, si AESA te da la razón, su decisión obliga a la aerolínea.</p>
 
-  <h2 id="reforma-2025">La reforma de 2025: qué cambiará (pendiente de aprobación)</h2>
+  <h2 id="reforma-2025">La reforma del reglamento: qué cambia</h2>
 
-  <p>En junio de 2025, el Consejo de la UE aprobó una propuesta de reforma del Reglamento CE 261/2004 que introduciría cambios significativos. Sin embargo, esta reforma <strong>aún está pendiente de la votación del Parlamento Europeo</strong> y no se encuentra en vigor en el momento de publicar este artículo.</p>
-
-  <p>Los principales cambios que contemplaría la reforma, si finalmente se aprueba:</p>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Aspecto</th>
-          <th>Normativa actual (CE 261/2004)</th>
-          <th>Propuesta de reforma</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Umbral de retraso (corta/media distancia)</td>
-          <td>3 horas</td>
-          <td>4 horas</td>
-        </tr>
-        <tr>
-          <td>Umbral de retraso (larga distancia)</td>
-          <td>3 horas</td>
-          <td>6 horas</td>
-        </tr>
-        <tr>
-          <td>Compensación corta distancia</td>
-          <td class="amount-highlight">250€</td>
-          <td>300€</td>
-        </tr>
-        <tr>
-          <td>Compensación media distancia</td>
-          <td class="amount-highlight">400€</td>
-          <td>Pendiente de definir</td>
-        </tr>
-        <tr>
-          <td>Compensación larga distancia</td>
-          <td class="amount-highlight">600€</td>
-          <td>500€</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="info-box info-box--warning">
-    <div class="info-box__title">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-warning)" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
-      Reforma aún no vigente
-    </div>
-    <p>A fecha de marzo de 2026, la reforma no ha sido aprobada por el Parlamento Europeo. <strong>La normativa vigente sigue siendo el CE 261/2004 original</strong>, con los umbrales de 3 horas de retraso y las compensaciones de 250€, 400€ y 600€.</p>
-  </div>
-
-  <p>Hasta que la reforma entre en vigor (si es que finalmente se aprueba), <strong>tus derechos actuales se mantienen intactos</strong>. Si tienes un vuelo afectado, no esperes a que cambie la normativa: reclama ahora con los importes y condiciones vigentes.</p>
+  <p>La reforma ya está publicada, es el Reglamento (UE) 2026/2202, y se aplica desde el 23 de octubre de 2027. Los importes y el umbral de 3 horas se mantienen. Lo que cambia es el plazo para reclamar a la aerolínea, que será de 9 meses. Lo explicamos en <a href="/blog/reforma-reglamento-261-2026/">la reforma del reglamento</a>.</p>
 
   <h2>Resumen: tus derechos en un vistazo</h2>
 
@@ -483,7 +452,7 @@
   <div class="container">
     <h2 class="related-articles__title">Artículos relacionados</h2>
     <div class="related-grid">
-      <a href="vuelo-retrasado-como-reclamar.html" class="related-card">
+      <a href="/blog/retraso-vuelo-que-hacer/" class="related-card">
         <div class="related-card__icon">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
         </div>
@@ -492,7 +461,7 @@
           <div class="related-card__excerpt">Guía práctica para reclamar tu compensación por vuelo retrasado. Documentos, plazos y proceso completo.</div>
         </div>
       </a>
-      <a href="overbooking-que-hacer.html" class="related-card">
+      <a href="/blog/overbooking-avion-derechos-compensacion/" class="related-card">
         <div class="related-card__icon">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </div>
@@ -529,6 +498,29 @@
       </div>
 
       <div class="footer__links">
+
+        <h4 class="footer__heading">Reclamar por aerolínea</h4>
+
+        <ul role="list">
+
+          <li><a href="/blog/reclamar-vueling-vuelo-cancelado/" class="footer__link">Reclamaciones Vueling</a></li>
+
+          <li><a href="/blog/reclamar-iberia-vuelo-cancelado/" class="footer__link">Reclamaciones Iberia</a></li>
+
+          <li><a href="/blog/reclamar-ryanair-guia.html" class="footer__link">Reclamaciones Ryanair</a></li>
+
+          <li><a href="/blog/reclamar-air-europa-vuelo-cancelado/" class="footer__link">Reclamaciones Air Europa</a></li>
+
+          <li><a href="/blog/reclamar-easyjet-vuelo-cancelado/" class="footer__link">Reclamaciones easyJet</a></li>
+
+          <li><a href="/blog/reclamar-iberia-express-vuelo-cancelado/" class="footer__link">Iberia Express</a></li>
+
+        </ul>
+
+      </div>
+
+
+      <div class="footer__links">
         <h4 class="footer__heading">Navegación</h4>
         <ul role="list">
           <li><a href="../#como-funciona" class="footer__link">Cómo funciona</a></li>
@@ -546,6 +538,8 @@
   </div>
 </footer>
 
+<script src="/flight-data.js" defer></script>
+<script src="/validator.js" defer></script>
 <script src="../app.js" defer></script>
 </body>
 </html>

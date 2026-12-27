@@ -47,6 +47,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../components.css">
 <link rel="stylesheet" href="blog.css">
+<link rel="stylesheet" href="/validator.css">
 
 <!-- Google Analytics 4 -->
 <script src="/consent.js"></script>
@@ -123,7 +124,7 @@
     </nav>
 
     <div class="header__actions">
-      <a href="../#hero" class="btn btn--primary btn--sm header__cta">Comprobar mi vuelo</a>
+      <a href="#flight-form" class="btn btn--primary btn--sm header__cta">Comprobar mi vuelo</a>
       <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -137,7 +138,7 @@
       <li><a href="../#compensaciones" class="mobile-menu__link">Compensaciones</a></li>
       <li><a href="../#opiniones" class="mobile-menu__link">Por qué nosotros</a></li>
       <li><a href="./" class="mobile-menu__link">Blog</a></li>
-      <li><a href="../#hero" class="btn btn--primary mobile-menu__cta">Comprobar mi vuelo</a></li>
+      <li><a href="#flight-form" class="btn btn--primary mobile-menu__cta">Comprobar mi vuelo</a></li>
     </ul>
   </div>
 </header>
@@ -199,6 +200,25 @@
   </nav>
 
   <p>Desde finales de febrero de 2026, el conflicto armado en Oriente Medio ha provocado la cancelación masiva de vuelos internacionales, dejando a <strong>más de 30.000 ciudadanos españoles atrapados</strong> en la región. Con aproximadamente 3.400 vuelos cancelados, aeropuertos cerrados en varios países y espacio aéreo restringido, la situación afecta directamente a miles de pasajeros que tenían vuelos desde y hacia España.</p>
+
+  <!-- COMPROBADOR -->
+  <form class="article-check" id="flight-form" novalidate>
+    <p class="article-check__title">Comprueba gratis si te corresponde compensación</p>
+    <div class="article-check__row">
+      <div class="form-group">
+        <label for="flight-number" class="form-label">Número de vuelo</label>
+        <input type="text" id="flight-number" class="form-input" placeholder="IB3456" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <span class="form-error" id="flight-error" aria-live="polite"></span>
+      </div>
+      <div class="form-group">
+        <label for="flight-date" class="form-label">Fecha del vuelo</label>
+        <input type="date" id="flight-date" class="form-input form-input--date" required>
+        <span class="form-error" id="date-error" aria-live="polite"></span>
+      </div>
+    </div>
+    <button type="submit" class="btn btn--primary btn--full">Ver si puedo reclamar</button>
+    <p class="article-check__fine">Vuelos de los últimos 5 años. Si se cobra, nuestra comisión es el 25 % + IVA; si no, no nos debes nada. ¿Dudas? <a href="https://wa.me/34711511991" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+  </form>
 
   <p>En este artículo te explicamos qué está ocurriendo, qué aerolíneas y rutas están afectadas, cuáles son tus derechos como pasajero y, sobre todo, <strong>qué puedes hacer ahora mismo</strong> para proteger tus intereses.</p>
 
@@ -300,12 +320,12 @@
         <tr>
           <td>Hasta 1.500 km</td>
           <td class="amount-highlight">250€</td>
-          <td>Madrid-Tel Aviv (ruta corta)</td>
+          <td>Madrid-Roma, Barcelona-Milán</td>
         </tr>
         <tr>
           <td>1.500-3.500 km</td>
           <td class="amount-highlight">400€</td>
-          <td>Barcelona-Doha (con escala)</td>
+          <td>Barcelona-Tel Aviv, Madrid-Estambul</td>
         </tr>
         <tr>
           <td>Más de 3.500 km</td>
@@ -450,7 +470,7 @@
 
   <ul>
     <li><strong>Compensación económica (250€-600€):</strong> probablemente no aplicable en vuelos cancelados directamente por el conflicto (fuerza mayor), pero sí en cancelaciones por otras causas operativas de la aerolínea.</li>
-    <li><strong>Reembolso completo del billete:</strong> garantizado en todos los casos, independientemente de la causa.</li>
+    <li><strong>Reembolso completo del billete:</strong> si la aerolínea cancela tu vuelo y eliges no viajar, sea cual sea la causa.</li>
     <li><strong>Vuelo alternativo:</strong> la aerolínea debe ofrecértelo lo antes posible.</li>
     <li><strong>Asistencia (comida, hotel, transporte):</strong> obligatoria siempre, aunque sea fuerza mayor.</li>
     <li><strong>Comunicaciones:</strong> derecho a contactar con familiares de forma gratuita.</li>
@@ -468,7 +488,7 @@
       </div>
       <h3 class="article-cta__title">¿Tu vuelo a Oriente Medio ha sido cancelado?</h3>
       <p class="article-cta__desc">Comprueba gratis si tienes derecho a compensación, reembolso o asistencia. Solo tardas 2 minutos.</p>
-      <a href="../#hero" class="btn btn--primary btn--lg">
+      <a href="#flight-form" class="btn btn--primary btn--lg">
         Comprobar mi vuelo gratis
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
@@ -491,7 +511,7 @@
           <div class="related-card__excerpt">Todo sobre el Reglamento CE 261/2004: compensaciones, plazos, tipos de incidencias y cómo reclamar.</div>
         </div>
       </a>
-      <a href="vuelo-retrasado-como-reclamar.html" class="related-card">
+      <a href="/blog/retraso-vuelo-que-hacer/" class="related-card">
         <div class="related-card__icon">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
         </div>
@@ -528,6 +548,29 @@
       </div>
 
       <div class="footer__links">
+
+        <h4 class="footer__heading">Reclamar por aerolínea</h4>
+
+        <ul role="list">
+
+          <li><a href="/blog/reclamar-vueling-vuelo-cancelado/" class="footer__link">Reclamaciones Vueling</a></li>
+
+          <li><a href="/blog/reclamar-iberia-vuelo-cancelado/" class="footer__link">Reclamaciones Iberia</a></li>
+
+          <li><a href="/blog/reclamar-ryanair-guia.html" class="footer__link">Reclamaciones Ryanair</a></li>
+
+          <li><a href="/blog/reclamar-air-europa-vuelo-cancelado/" class="footer__link">Reclamaciones Air Europa</a></li>
+
+          <li><a href="/blog/reclamar-easyjet-vuelo-cancelado/" class="footer__link">Reclamaciones easyJet</a></li>
+
+          <li><a href="/blog/reclamar-iberia-express-vuelo-cancelado/" class="footer__link">Iberia Express</a></li>
+
+        </ul>
+
+      </div>
+
+
+      <div class="footer__links">
         <h4 class="footer__heading">Navegación</h4>
         <ul role="list">
           <li><a href="../#como-funciona" class="footer__link">Cómo funciona</a></li>
@@ -545,6 +588,8 @@
   </div>
 </footer>
 
+<script src="/flight-data.js" defer></script>
+<script src="/validator.js" defer></script>
 <script src="../app.js" defer></script>
 </body>
 </html>

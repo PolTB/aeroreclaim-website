@@ -3,11 +3,14 @@
  * generate-sitemap.js — regenera sitemap.xml dinámicamente con todas las rutas indexables.
  * Excluye: legal pages, PLANTILLA_ARTICULO.html, tmp/, scripts/
  * Prioridades: home=1.0, blog=0.9, aerolineas/landing=0.85, rutas=0.7, legal=omitidas
+ * Desde el 27/12/2026 tampoco entran las páginas con noindex, las unidas a otra (refresh) ni las que tienen canonical a otra URL,
+ * y lastmod es la fecha del último commit (o hoy si hay cambios sin commit).
  * Uso: node scripts/seo-audit/generate-sitemap.js [--dry-run]
  */
 
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '../../');
 const BASE_URL = 'https://aeroreclaim.com';
@@ -42,8 +45,20 @@ function getChangefreq(urlPath) {
 }
 
 function getLastmod(filePath) {
-  const stat = fs.statSync(filePath);
-  return stat.mtime.toISOString().split('T')[0];
+  const run = (args) => execFileSync('git', args, { cwd: ROOT }).toString().trim();
+  const rel = path.relative(ROOT, filePath).replace(/\\/g, '/');
+  const hoy = new Date().toISOString().split('T')[0];
+  if (run(['status', '--porcelain', '--', rel])) return hoy;
+  return run(['log', '-1', '--format=%cs', '--', rel]) || hoy;
+}
+
+function isIndexable(filePath, urlPath) {
+  const html = fs.readFileSync(filePath, 'utf8');
+  if (/<meta name="robots" content="[^"]*noindex/i.test(html)) return false;
+  if (/<meta http-equiv="refresh"/i.test(html)) return false;
+  const canonical = (html.match(/<link rel="canonical" href="([^"]+)"/i) || [])[1];
+  if (canonical && canonical !== BASE_URL + urlPath) return false;
+  return !/^\/google[0-9a-f]+\.html$/.test(urlPath);
 }
 
 function toUrlPath(filePath) {
@@ -66,6 +81,7 @@ function getAllIndexableFiles(dir, depth = 0) {
       if (EXCLUDE_FILES.includes(entry.name)) continue;
       const urlPath = toUrlPath(full);
       if (LEGAL_PATHS.some(p => urlPath.startsWith(p))) continue;
+      if (!isIndexable(full, urlPath)) continue;
       results.push({ file: full, urlPath });
     }
   }

@@ -49,6 +49,7 @@
 <link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../../components.css">
 <link rel="stylesheet" href="../blog.css">
+<link rel="stylesheet" href="/validator.css">
 
 <!-- Google Analytics 4 -->
 <script src="/consent.js"></script>
@@ -181,7 +182,7 @@
     </nav>
 
     <div class="header__actions">
-      <a href="../../#hero" class="btn btn--primary btn--sm header__cta">Comprobar mi vuelo</a>
+      <a href="#flight-form" class="btn btn--primary btn--sm header__cta">Comprobar mi vuelo</a>
       <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -195,7 +196,7 @@
       <li><a href="../../#compensaciones" class="mobile-menu__link">Compensaciones</a></li>
       <li><a href="../../#opiniones" class="mobile-menu__link">Por qué nosotros</a></li>
       <li><a href="../" class="mobile-menu__link">Blog</a></li>
-      <li><a href="../../#hero" class="btn btn--primary mobile-menu__cta">Comprobar mi vuelo</a></li>
+      <li><a href="#flight-form" class="btn btn--primary mobile-menu__cta">Comprobar mi vuelo</a></li>
     </ul>
   </div>
 </header>
@@ -257,6 +258,25 @@
   </nav>
 
   <p>Tu vuelo se retrasó o se canceló. Reclamaste a la aerolínea y no te contestó. O te contestó con un «no» que no te convence. ¿Y ahora qué?</p>
+
+  <!-- COMPROBADOR -->
+  <form class="article-check" id="flight-form" novalidate>
+    <p class="article-check__title">Comprueba gratis si te corresponde compensación</p>
+    <div class="article-check__row">
+      <div class="form-group">
+        <label for="flight-number" class="form-label">Número de vuelo</label>
+        <input type="text" id="flight-number" class="form-input" placeholder="IB3456" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <span class="form-error" id="flight-error" aria-live="polite"></span>
+      </div>
+      <div class="form-group">
+        <label for="flight-date" class="form-label">Fecha del vuelo</label>
+        <input type="date" id="flight-date" class="form-input form-input--date" required>
+        <span class="form-error" id="date-error" aria-live="polite"></span>
+      </div>
+    </div>
+    <button type="submit" class="btn btn--primary btn--full">Ver si puedo reclamar</button>
+    <p class="article-check__fine">Vuelos de los últimos 5 años. Si se cobra, nuestra comisión es el 25 % + IVA; si no, no nos debes nada. ¿Dudas? <a href="https://wa.me/34711511991" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+  </form>
 
   <p>Hay una vía que conviene conocer: la <strong>Agencia Estatal de Seguridad Aérea (AESA)</strong>. Es la entidad que resuelve en España los conflictos entre pasajeros y aerolíneas. Y desde junio de 2023 tiene una fuerza que antes no tenía: su decisión <strong>obliga a la aerolínea</strong>.</p>
 
@@ -359,7 +379,7 @@
       ¿Tienes un vuelo retrasado o cancelado?
     </div>
     <p>Cuéntanos qué vuelo fue y te decimos si puedes reclamar. Comprobarlo no cuesta nada.</p>
-    <p><strong><a href="../../#hero">Comprueba gratis tu vuelo →</a></strong></p>
+    <p><strong><a href="#flight-form">Comprueba gratis tu vuelo →</a></strong></p>
   </div>
 
   <p><em>Fuentes: Ley 7/2017, de 2 de noviembre, artículo 3 y disposición adicional segunda (BOE); Orden TMA/201/2022, de 14 de marzo, artículos 7, 8, 10 y 18 (BOE); Reglamento (CE) n.º 261/2004 (EUR-Lex); Ley de Enjuiciamiento Civil, artículos 23 y 31 (BOE); artículo 1964 del Código Civil (BOE); sede electrónica de AESA.</em></p>
@@ -373,7 +393,7 @@
   <div class="container">
     <h2 class="related-articles__title">Artículos relacionados</h2>
     <div class="related-grid">
-      <a href="../vuelo-retrasado-como-reclamar.html" class="related-card">
+      <a href="/blog/retraso-vuelo-que-hacer/" class="related-card">
         <div class="related-card__icon">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M12 3v18"/></svg>
         </div>
@@ -428,6 +448,29 @@
       </div>
 
       <div class="footer__links">
+
+        <h4 class="footer__heading">Reclamar por aerolínea</h4>
+
+        <ul role="list">
+
+          <li><a href="/blog/reclamar-vueling-vuelo-cancelado/" class="footer__link">Reclamaciones Vueling</a></li>
+
+          <li><a href="/blog/reclamar-iberia-vuelo-cancelado/" class="footer__link">Reclamaciones Iberia</a></li>
+
+          <li><a href="/blog/reclamar-ryanair-guia.html" class="footer__link">Reclamaciones Ryanair</a></li>
+
+          <li><a href="/blog/reclamar-air-europa-vuelo-cancelado/" class="footer__link">Reclamaciones Air Europa</a></li>
+
+          <li><a href="/blog/reclamar-easyjet-vuelo-cancelado/" class="footer__link">Reclamaciones easyJet</a></li>
+
+          <li><a href="/blog/reclamar-iberia-express-vuelo-cancelado/" class="footer__link">Iberia Express</a></li>
+
+        </ul>
+
+      </div>
+
+
+      <div class="footer__links">
         <h4 class="footer__heading">Navegación</h4>
         <ul role="list">
           <li><a href="../../#como-funciona" class="footer__link">Cómo funciona</a></li>
@@ -445,6 +488,8 @@
   </div>
 </footer>
 
+<script src="/flight-data.js" defer></script>
+<script src="/validator.js" defer></script>
 <script src="../../app.js" defer></script>
 </body>
 </html>

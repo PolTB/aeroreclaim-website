@@ -47,6 +47,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../components.css">
 <link rel="stylesheet" href="blog.css">
+<link rel="stylesheet" href="/validator.css">
 
 <!-- Google Analytics 4 -->
 <script src="/consent.js"></script>
@@ -106,7 +107,7 @@
         "name": "¿Cuánto tiempo tengo para reclamar un vuelo retrasado en España?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "En España tienes 5 años desde la fecha del vuelo para presentar tu reclamación, según el artículo 1964 del Código Civil español. Este plazo aplica tanto para reclamar directamente a la aerolínea como para acudir a AESA o a los tribunales."
+          "text": "En España tienes 5 años desde la fecha del vuelo para presentar tu reclamación, según el artículo 1964 del Código Civil español. Vale para reclamar a la aerolínea y para ir al juzgado. A AESA hay que ir antes de un año desde que reclamaste a la aerolínea."
         }
       },
       {
@@ -158,7 +159,7 @@
     </nav>
 
     <div class="header__actions">
-      <a href="../#hero" class="btn btn--primary btn--sm header__cta">Comprobar mi vuelo</a>
+      <a href="#flight-form" class="btn btn--primary btn--sm header__cta">Comprobar mi vuelo</a>
       <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -172,7 +173,7 @@
       <li><a href="../#compensaciones" class="mobile-menu__link">Compensaciones</a></li>
       <li><a href="../#opiniones" class="mobile-menu__link">Por qué nosotros</a></li>
       <li><a href="./" class="mobile-menu__link">Blog</a></li>
-      <li><a href="../#hero" class="btn btn--primary mobile-menu__cta">Comprobar mi vuelo</a></li>
+      <li><a href="#flight-form" class="btn btn--primary mobile-menu__cta">Comprobar mi vuelo</a></li>
     </ul>
   </div>
 </header>
@@ -236,9 +237,26 @@
     </ol>
   </nav>
 
-  <h1>¿Cuánto tiempo tengo para reclamar un vuelo retrasado? Plazos en España 2026</h1>
-
   <p>Tu vuelo llegó con 4 horas de retraso, pero entre el estrés del viaje y el ajetreo de la llegada, no reclamaste en el momento. Ahora, semanas o incluso meses después, te preguntas: <strong>¿sigo teniendo derecho a reclamar?</strong> La respuesta, si vives en España o tu vuelo salió desde aquí, es muy probablemente que sí.</p>
+
+  <!-- COMPROBADOR -->
+  <form class="article-check" id="flight-form" novalidate>
+    <p class="article-check__title">Comprueba gratis si te corresponde compensación</p>
+    <div class="article-check__row">
+      <div class="form-group">
+        <label for="flight-number" class="form-label">Número de vuelo</label>
+        <input type="text" id="flight-number" class="form-input" placeholder="IB3456" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <span class="form-error" id="flight-error" aria-live="polite"></span>
+      </div>
+      <div class="form-group">
+        <label for="flight-date" class="form-label">Fecha del vuelo</label>
+        <input type="date" id="flight-date" class="form-input form-input--date" required>
+        <span class="form-error" id="date-error" aria-live="polite"></span>
+      </div>
+    </div>
+    <button type="submit" class="btn btn--primary btn--full">Ver si puedo reclamar</button>
+    <p class="article-check__fine">Vuelos de los últimos 5 años. Si se cobra, nuestra comisión es el 25 % + IVA; si no, no nos debes nada. ¿Dudas? <a href="https://wa.me/34711511991" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+  </form>
 
   <p>En esta guía te explicamos con precisión los plazos para reclamar vuelos retrasados y cancelados en España, las diferencias con otros países europeos, y cómo actuar para no perder tu compensación de hasta 600€.</p>
 
@@ -253,7 +271,7 @@
 
   <ul>
     <li>Presentar reclamación directa a la aerolínea</li>
-    <li>Escalar la reclamación a AESA</li>
+    <li>Ir a AESA, si no ha pasado un año desde que reclamaste a la aerolínea</li>
     <li>Interponer demanda judicial</li>
   </ul>
 
@@ -374,7 +392,7 @@
   <h2 id="casos-prácticos-situaciones-habituales-en-españa">Casos prácticos: situaciones habituales en España</h2>
 
   <h3>Caso 1: Vuelo retrasado durante las vacaciones de verano 2023</h3>
-  <p><strong>Situación:</strong> Vuelo Valencia-Ámsterdam, 4 horas de retraso en destino, agosto de 2023.<br>
+  <p><strong>Situación:</strong> Vuelo Málaga-Londres, 4 horas de retraso en destino, agosto de 2023.<br>
   <strong>Distancia:</strong> ~1.700 km.<br>
   <strong>Compensación posible:</strong> 400€ por pasajero.<br>
   <strong>Plazo restante (en 2026):</strong> Hasta agosto de 2028.<br>
@@ -452,7 +470,7 @@
   <div style="background-color:#f0f7ff; border-left:4px solid #1a6dff; padding:20px; margin-top:30px;">
     <h2 id="tu-vuelo-fue-retrasado-o-cancelado-en-los-últimos">¿Tu vuelo fue retrasado o cancelado en los últimos 5 años?</h2>
     <p>No pierdas lo que te corresponde por esperar. En <strong>AeroReclaim</strong> verificamos tu caso gratis y reclamamos por ti: <strong>sin compensación, sin coste para ti</strong>. Comisión del 25% + IVA solo si ganamos.</p>
-    <p><strong><a href="https://aeroreclaim.com" target="_blank">→ Comprueba gratis si tienes derecho a compensación en AeroReclaim.com</a></strong></p>
+    <p><strong><a href="#flight-form">→ Comprueba gratis si tienes derecho a compensación en AeroReclaim.com</a></strong></p>
     <p>¿Tienes dudas sobre cómo reclamar? Lee también nuestra guía sobre <a href="https://aeroreclaim.com/blog/">cómo reclamar a Ryanair paso a paso</a> y <a href="https://aeroreclaim.com/blog/">qué hacer si Vueling no te paga la compensación</a>.</p>
   </div>
 </article>
@@ -480,6 +498,29 @@
       </div>
 
       <div class="footer__links">
+
+        <h4 class="footer__heading">Reclamar por aerolínea</h4>
+
+        <ul role="list">
+
+          <li><a href="/blog/reclamar-vueling-vuelo-cancelado/" class="footer__link">Reclamaciones Vueling</a></li>
+
+          <li><a href="/blog/reclamar-iberia-vuelo-cancelado/" class="footer__link">Reclamaciones Iberia</a></li>
+
+          <li><a href="/blog/reclamar-ryanair-guia.html" class="footer__link">Reclamaciones Ryanair</a></li>
+
+          <li><a href="/blog/reclamar-air-europa-vuelo-cancelado/" class="footer__link">Reclamaciones Air Europa</a></li>
+
+          <li><a href="/blog/reclamar-easyjet-vuelo-cancelado/" class="footer__link">Reclamaciones easyJet</a></li>
+
+          <li><a href="/blog/reclamar-iberia-express-vuelo-cancelado/" class="footer__link">Iberia Express</a></li>
+
+        </ul>
+
+      </div>
+
+
+      <div class="footer__links">
         <h4 class="footer__heading">Navegación</h4>
         <ul role="list">
           <li><a href="../#como-funciona" class="footer__link">Cómo funciona</a></li>
@@ -497,6 +538,8 @@
   </div>
 </footer>
 
+<script src="/flight-data.js" defer></script>
+<script src="/validator.js" defer></script>
 <script src="../app.js" defer></script>
 </body>
 </html>

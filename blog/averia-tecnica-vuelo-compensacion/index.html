@@ -49,6 +49,7 @@
 <link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../../components.css">
 <link rel="stylesheet" href="../blog.css">
+<link rel="stylesheet" href="/validator.css">
 
 <!-- Google Analytics 4 -->
 <script src="/consent.js"></script>
@@ -181,7 +182,7 @@
     </nav>
 
     <div class="header__actions">
-      <a href="../../#hero" class="btn btn--primary btn--sm header__cta">Comprobar mi vuelo</a>
+      <a href="#flight-form" class="btn btn--primary btn--sm header__cta">Comprobar mi vuelo</a>
       <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -195,7 +196,7 @@
       <li><a href="../../#compensaciones" class="mobile-menu__link">Compensaciones</a></li>
       <li><a href="../../#opiniones" class="mobile-menu__link">Por qué nosotros</a></li>
       <li><a href="../" class="mobile-menu__link">Blog</a></li>
-      <li><a href="../../#hero" class="btn btn--primary mobile-menu__cta">Comprobar mi vuelo</a></li>
+      <li><a href="#flight-form" class="btn btn--primary mobile-menu__cta">Comprobar mi vuelo</a></li>
     </ul>
   </div>
 </header>
@@ -259,6 +260,25 @@
   </nav>
 
   <p>Estás en la puerta de embarque y anuncian que el vuelo se retrasa <em>«por motivos técnicos»</em>. Horas después, te cancelan o sales con mucho retraso. Y cuando reclamas, la aerolínea contesta que fue una avería y que no te corresponde nada.</p>
+
+  <!-- COMPROBADOR -->
+  <form class="article-check" id="flight-form" novalidate>
+    <p class="article-check__title">Comprueba gratis si te corresponde compensación</p>
+    <div class="article-check__row">
+      <div class="form-group">
+        <label for="flight-number" class="form-label">Número de vuelo</label>
+        <input type="text" id="flight-number" class="form-input" placeholder="IB3456" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <span class="form-error" id="flight-error" aria-live="polite"></span>
+      </div>
+      <div class="form-group">
+        <label for="flight-date" class="form-label">Fecha del vuelo</label>
+        <input type="date" id="flight-date" class="form-input form-input--date" required>
+        <span class="form-error" id="date-error" aria-live="polite"></span>
+      </div>
+    </div>
+    <button type="submit" class="btn btn--primary btn--full">Ver si puedo reclamar</button>
+    <p class="article-check__fine">Vuelos de los últimos 5 años. Si se cobra, nuestra comisión es el 25 % + IVA; si no, no nos debes nada. ¿Dudas? <a href="https://wa.me/34711511991" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+  </form>
 
   <p>Esa respuesta es muy habitual. Pero muchas veces no se sostiene.</p>
 
@@ -428,7 +448,7 @@
       ¿Te cancelaron o retrasaron el vuelo «por motivos técnicos»?
     </div>
     <p>Cuéntanos qué vuelo fue y qué te ha contestado la aerolínea, y te decimos si puedes reclamar. Comprobarlo no cuesta nada.</p>
-    <p><strong><a href="../../#hero">Comprueba gratis tu vuelo →</a></strong></p>
+    <p><strong><a href="#flight-form">Comprueba gratis tu vuelo →</a></strong></p>
   </div>
 
   <p><em>Fuentes: Reglamento (CE) n.º 261/2004, artículos 5 a 9 y considerando 14 (EUR-Lex y BOE); sentencias del TJUE de 22 de diciembre de 2008, Wallentin-Hermann, C-549/07; de 19 de noviembre de 2009, Sturgeon, C-402/07 y C-432/07; de 17 de septiembre de 2015, van der Lans, C-257/14; de 4 de mayo de 2017, Pešková, C-315/15, y de 4 de abril de 2019, Germanwings, C-501/17 (EUR-Lex); Reglamento (UE) 2026/2202, artículo 3, nuevo artículo 6 quater y anexo I, y Código Civil, artículo 1964 (BOE).</em></p>
@@ -497,6 +517,29 @@
       </div>
 
       <div class="footer__links">
+
+        <h4 class="footer__heading">Reclamar por aerolínea</h4>
+
+        <ul role="list">
+
+          <li><a href="/blog/reclamar-vueling-vuelo-cancelado/" class="footer__link">Reclamaciones Vueling</a></li>
+
+          <li><a href="/blog/reclamar-iberia-vuelo-cancelado/" class="footer__link">Reclamaciones Iberia</a></li>
+
+          <li><a href="/blog/reclamar-ryanair-guia.html" class="footer__link">Reclamaciones Ryanair</a></li>
+
+          <li><a href="/blog/reclamar-air-europa-vuelo-cancelado/" class="footer__link">Reclamaciones Air Europa</a></li>
+
+          <li><a href="/blog/reclamar-easyjet-vuelo-cancelado/" class="footer__link">Reclamaciones easyJet</a></li>
+
+          <li><a href="/blog/reclamar-iberia-express-vuelo-cancelado/" class="footer__link">Iberia Express</a></li>
+
+        </ul>
+
+      </div>
+
+
+      <div class="footer__links">
         <h4 class="footer__heading">Navegación</h4>
         <ul role="list">
           <li><a href="../../#como-funciona" class="footer__link">Cómo funciona</a></li>
@@ -514,6 +557,8 @@
   </div>
 </footer>
 
+<script src="/flight-data.js" defer></script>
+<script src="/validator.js" defer></script>
 <script src="../../app.js" defer></script>
 </body>
 </html>
